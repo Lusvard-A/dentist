@@ -876,3 +876,444 @@
 
       document.getElementById('interactiveCalTitle').textContent = c.interactiveTitle;
       document.getElementById('interactiveCalDesc').textContent = c.interactiveDesc;
+      document.getElementById('slotsLabel').textContent = c.slotsLabel;
+      document.getElementById('reserveSelectedSlotBtn').textContent = c.continueBtn;
+
+      const selectedDayObj = upcomingDays.find((dObj) => dObj.iso === selectedDateISO) || upcomingDays[0];
+      document.getElementById('selectedDateBadge').textContent = formatDayLabel(selectedDayObj, getDict());
+
+      document.getElementById('calendarDaysStrip').innerHTML = upcomingDays
+        .map((dayObj) => {
+          const daySlots = getSlotsForDayOfWeek(dayObj.dayOfWeek);
+          const isOpen = daySlots.length > 0;
+          const isSelected = dayObj.iso === selectedDateISO;
+          let classes = 'rounded-2xl border p-2.5 text-center transition-all min-h-[68px] flex flex-col items-center justify-center ';
+          if (isSelected) {
+            classes += 'bg-sky-800 text-white border-sky-800 shadow-xs cursor-pointer';
+          } else if (isOpen) {
+            classes += 'bg-[#faf9f6] hover:bg-sky-50 text-slate-800 border-slate-200 cursor-pointer';
+          } else {
+            classes += 'bg-slate-100/70 text-slate-400 border-slate-200/60 cursor-pointer';
+          }
+
+          return `
+            <button type="button" data-date-iso="${dayObj.iso}" class="cal-day-btn ${classes}">
+              <span class="text-[11px] font-bold uppercase tracking-wider opacity-80">${c.dayNames[dayObj.dayOfWeek]}</span>
+              <span class="text-sm font-bold mt-0.5">${dayObj.dayNum} ${c.monthNames[dayObj.monthIdx]}</span>
+            </button>
+          `;
+        })
+        .join('');
+
+      document.querySelectorAll('.cal-day-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedDateISO = btn.getAttribute('data-date-iso');
+          const dObj = upcomingDays.find((x) => x.iso === selectedDateISO);
+          const slots = dObj ? getSlotsForDayOfWeek(dObj.dayOfWeek) : [];
+          if (slots.length > 0 && !slots.includes(selectedTimeSlot)) {
+            selectedTimeSlot = slots[0];
+          }
+          renderCalendarSection();
+        });
+      });
+
+      const slots = getSlotsForDayOfWeek(selectedDayObj.dayOfWeek);
+      const slotsGridEl = document.getElementById('calendarTimeSlotsGrid');
+      const countEl = document.getElementById('slotsCountText');
+      const summaryEl = document.getElementById('selectionSummaryText');
+      const reserveBtn = document.getElementById('reserveSelectedSlotBtn');
+
+      if (slots.length === 0) {
+        countEl.textContent = '';
+        slotsGridEl.innerHTML = `
+          <div class="col-span-full rounded-2xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm text-slate-600">
+            ${c.closedDayText}
+          </div>
+        `;
+        summaryEl.textContent = `${c.selectionPrefix} ${formatDayLabel(selectedDayObj, getDict())}`;
+        reserveBtn.disabled = true;
+        reserveBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        reserveBtn.disabled = false;
+        reserveBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        countEl.textContent = `${slots.length} ${c.slotsAvailableSuffix}`;
+        if (!slots.includes(selectedTimeSlot)) {
+          selectedTimeSlot = slots[0];
+        }
+        slotsGridEl.innerHTML = slots
+          .map((slot) => {
+            const active = slot === selectedTimeSlot;
+            return `
+              <button type="button" data-slot="${slot}" class="cal-slot-btn min-h-[42px] rounded-xl border text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                active
+                  ? 'bg-sky-800 text-white border-sky-800 shadow-2xs'
+                  : 'bg-white hover:bg-sky-50 text-slate-800 border-slate-200'
+              }">
+                ${slot}
+              </button>
+            `;
+          })
+          .join('');
+
+        document.querySelectorAll('.cal-slot-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedTimeSlot = btn.getAttribute('data-slot');
+            renderCalendarSection();
+          });
+        });
+
+        summaryEl.textContent = `${c.selectionPrefix} ${formatDayLabel(selectedDayObj, getDict())} · ${selectedTimeSlot}`;
+      }
+    }
+
+    function renderSuiteSection() {
+      const s = getDict().suite;
+      document.getElementById('suiteEyebrow').textContent = s.eyebrow;
+      document.getElementById('suiteHeading').textContent = s.heading;
+      document.getElementById('suiteDesc').textContent = s.desc;
+
+      const scanBtn = document.getElementById('modeScanBtn');
+      const chairBtn = document.getElementById('modeChairBtn');
+      scanBtn.textContent = s.scanBtn;
+      chairBtn.textContent = s.chairBtn;
+
+      if (suiteMode === 'scan') {
+        scanBtn.className = 'min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold bg-sky-600 text-white transition-colors cursor-pointer';
+        chairBtn.className = 'min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 text-slate-300 hover:bg-white/20 transition-colors cursor-pointer';
+        document.getElementById('canvasStatusText').textContent = s.statusScan;
+        document.getElementById('suiteFeatureList').innerHTML = s.scanFeatures
+          .map((f) => `<li class="flex items-start gap-2"><span class="text-sky-400 font-bold">•</span><span>${f}</span></li>`)
+          .join('');
+      } else {
+        chairBtn.className = 'min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold bg-sky-600 text-white transition-colors cursor-pointer';
+        scanBtn.className = 'min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 text-slate-300 hover:bg-white/20 transition-colors cursor-pointer';
+        document.getElementById('canvasStatusText').textContent = s.statusChair;
+        document.getElementById('suiteFeatureList').innerHTML = s.chairFeatures
+          .map((f) => `<li class="flex items-start gap-2"><span class="text-sky-400 font-bold">•</span><span>${f}</span></li>`)
+          .join('');
+      }
+
+      document.getElementById('toggleCanvasBtn').textContent = canvasPaused ? s.resumeLabel : s.pauseLabel;
+    }
+
+    function renderModalStaticLabels() {
+      const m = getDict().modal;
+      const items = getDict().services.items;
+      document.getElementById('modalEyebrow').textContent = m.eyebrow;
+      document.getElementById('modalTitle').textContent = m.title;
+      document.getElementById('lblService').textContent = m.lblService;
+      document.getElementById('lblDate').textContent = m.lblDate;
+      document.getElementById('lblTime').textContent = m.lblTime;
+      document.getElementById('lblPatientName').textContent = m.lblPatientName;
+      document.getElementById('lblPatientPhone').textContent = m.lblPatientPhone;
+      document.getElementById('lblNotes').textContent = m.lblNotes;
+      document.getElementById('modalPatientName').placeholder = m.placeholderName;
+      document.getElementById('modalPatientPhone').placeholder = m.placeholderPhone;
+      document.getElementById('modalNotes').placeholder = m.placeholderNotes;
+      document.getElementById('modalEstFeeLabel').textContent = m.estFeeLabel;
+      document.getElementById('submitBookingBtn').textContent = m.submitBtn;
+      document.getElementById('confirmHeading').textContent = m.confirmHeading;
+      document.getElementById('confirmSubtext').textContent = m.confirmSubtext;
+      document.getElementById('bookAnotherBtn').textContent = m.bookAnotherBtn;
+      document.getElementById('doneModalBtn').textContent = m.doneBtn;
+
+      const selectEl = document.getElementById('modalServiceSelect');
+      selectEl.innerHTML = items
+        .map((it) => `<option value="${it.id}">${it.title} — ${it.fee} (${it.duration})</option>`)
+        .join('');
+      selectEl.value = selectedServiceId;
+
+      updateModalFeeAndSlots();
+    }
+
+    function updateModalFeeAndSlots() {
+      const d = getDict();
+      const chosen = d.services.items.find((x) => x.id === selectedServiceId) || d.services.items[0];
+      document.getElementById('modalEstFeeValue').textContent = `${chosen.fee} (${chosen.duration})`;
+
+      const dateVal = document.getElementById('modalDateInput').value || selectedDateISO;
+      const parsedDate = new Date(`${dateVal}T00:00:00`);
+      const dow = Number.isNaN(parsedDate.getTime()) ? 1 : parsedDate.getDay();
+      const daySlots = getSlotsForDayOfWeek(dow);
+      const effectiveSlots = daySlots.length > 0 ? daySlots : ['10:00', '14:00'];
+      if (!effectiveSlots.includes(selectedTimeSlot)) {
+        selectedTimeSlot = effectiveSlots[0];
+      }
+
+      document.getElementById('modalSlotPills').innerHTML = effectiveSlots
+        .map((slot) => {
+          const active = slot === selectedTimeSlot;
+          return `
+            <button type="button" data-modal-slot="${slot}" class="modal-slot-btn min-h-[38px] rounded-lg border text-xs font-bold transition-all cursor-pointer ${
+              active
+                ? 'bg-sky-800 text-white border-sky-800'
+                : 'bg-slate-50 hover:bg-sky-50 text-slate-800 border-slate-200'
+            }">
+              ${slot}
+            </button>
+          `;
+        })
+        .join('');
+
+      document.querySelectorAll('.modal-slot-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedTimeSlot = btn.getAttribute('data-modal-slot');
+          updateModalFeeAndSlots();
+        });
+      });
+    }
+
+    function openBookingModal() {
+      const modal = document.getElementById('bookingModal');
+      document.getElementById('bookingForm').classList.remove('hidden');
+      document.getElementById('bookingConfirmation').classList.add('hidden');
+      document.getElementById('formErrorBox').classList.add('hidden');
+      document.getElementById('modalDateInput').value = selectedDateISO;
+      renderModalStaticLabels();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('bookingModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    // HTML5 Canvas Suite Visualizer
+    function startSuiteCanvas() {
+      const canvas = document.getElementById('dentalSuiteCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let phase = 0;
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(200, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      function drawFrame() {
+        if (!canvasPaused) {
+          phase += 0.025;
+        }
+        const rect = canvas.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height;
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = '#060c16';
+        ctx.fillRect(0, 0, w, h);
+
+        // Subtle diagnostic grid
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.10)';
+        ctx.lineWidth = 1;
+        const step = 28;
+        for (let x = 0; x < w; x += step) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, h);
+          ctx.stroke();
+        }
+        for (let y = 0; y < h; y += step) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+
+        const cx = w * 0.5;
+        const cy = h * 0.52;
+
+        if (suiteMode === 'scan') {
+          // 3D CBCT / Scan Arc Rings
+          for (let r = 1; r <= 3; r++) {
+            ctx.beginPath();
+            ctx.ellipse(cx, cy, r * 44, r * 24, Math.sin(phase * 0.5) * 0.14, 0, Math.PI * 2);
+            ctx.strokeStyle = r === 2 ? 'rgba(56, 189, 248, 0.55)' : 'rgba(125, 211, 252, 0.24)';
+            ctx.lineWidth = r === 2 ? 1.8 : 1.2;
+            ctx.stroke();
+          }
+
+          // Sweeping scan beam
+          const sweepX = cx + Math.cos(phase) * 76;
+          const grad = ctx.createLinearGradient(sweepX - 24, 0, sweepX + 24, 0);
+          grad.addColorStop(0, 'rgba(56, 189, 248, 0)');
+          grad.addColorStop(0.5, 'rgba(56, 189, 248, 0.32)');
+          grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(sweepX - 24, cy - 68, 48, 136);
+
+          // Central tooth contour
+          ctx.beginPath();
+          ctx.moveTo(cx - 24, cy - 26);
+          ctx.quadraticCurveTo(cx, cy - 36, cx + 24, cy - 26);
+          ctx.quadraticCurveTo(cx + 28, cy + 4, cx + 14, cy + 34);
+          ctx.quadraticCurveTo(cx + 3, cy + 16, cx, cy + 16);
+          ctx.quadraticCurveTo(cx - 3, cy + 16, cx - 14, cy + 34);
+          ctx.quadraticCurveTo(cx - 28, cy + 4, cx - 24, cy - 26);
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(224, 242, 254, 0.16)';
+          ctx.fill();
+          ctx.strokeStyle = '#7dd3fc';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        } else {
+          // Restorative Suite Calm Ambient Wave
+          for (let wave = 0; wave < 3; wave++) {
+            ctx.beginPath();
+            for (let x = 0; x <= w; x += 10) {
+              const y = cy + Math.sin(x * 0.018 + phase + wave * 0.9) * (16 + wave * 7);
+              if (x === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.strokeStyle = wave === 0 ? 'rgba(52, 211, 153, 0.65)' : 'rgba(56, 189, 248, 0.35)';
+            ctx.lineWidth = wave === 0 ? 2 : 1.3;
+            ctx.stroke();
+          }
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, 34 + Math.sin(phase * 1.4) * 3, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(16, 185, 129, 0.16)';
+          ctx.fill();
+          ctx.strokeStyle = '#6ee7b7';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+
+        canvasAnimId = requestAnimationFrame(drawFrame);
+      }
+
+      if (canvasAnimId) cancelAnimationFrame(canvasAnimId);
+      drawFrame();
+    }
+
+    // Event Listeners Setup
+    document.addEventListener('DOMContentLoaded', () => {
+      // Language switcher buttons
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-lang')));
+      });
+
+      // Dismiss banner
+      document.getElementById('dismissBannerBtn').addEventListener('click', () => {
+        document.getElementById('demoBanner').classList.add('hidden');
+      });
+
+      // Mobile drawer toggle
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const openIcon = document.getElementById('menuIconOpen');
+      const closeIcon = document.getElementById('menuIconClose');
+
+      function setDrawerOpen(open) {
+        mobileDrawer.classList.toggle('hidden', !open);
+        mobileBtn.setAttribute('aria-expanded', String(open));
+        openIcon.classList.toggle('hidden', open);
+        closeIcon.classList.toggle('hidden', !open);
+      }
+
+      mobileBtn.addEventListener('click', () => {
+        const isExpanded = mobileBtn.getAttribute('aria-expanded') === 'true';
+        setDrawerOpen(!isExpanded);
+      });
+
+      document.querySelectorAll('.drawer-nav-link').forEach((link) => {
+        link.addEventListener('click', () => setDrawerOpen(false));
+      });
+
+      // Open booking triggers
+      ['navBookBtn', 'drawerBookBtn', 'heroPrimaryBookBtn', 'spotlightBookBtn', 'bioBookBtn', 'reserveSelectedSlotBtn'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('click', () => {
+            setDrawerOpen(false);
+            openBookingModal();
+          });
+        }
+      });
+
+      // Suite mode buttons
+      document.getElementById('modeScanBtn').addEventListener('click', () => {
+        suiteMode = 'scan';
+        renderSuiteSection();
+      });
+
+      document.getElementById('modeChairBtn').addEventListener('click', () => {
+        suiteMode = 'chair';
+        renderSuiteSection();
+      });
+
+      document.getElementById('toggleCanvasBtn').addEventListener('click', () => {
+        canvasPaused = !canvasPaused;
+        renderSuiteSection();
+      });
+
+      // Modal controls & form submission
+      document.getElementById('closeModalBtn').addEventListener('click', closeBookingModal);
+      document.getElementById('doneModalBtn').addEventListener('click', closeBookingModal);
+      document.getElementById('bookingModal').addEventListener('click', (e) => {
+        if (e.target.id === 'bookingModal') closeBookingModal();
+      });
+
+      document.getElementById('modalServiceSelect').addEventListener('change', (e) => {
+        selectedServiceId = e.target.value;
+        updateModalFeeAndSlots();
+      });
+
+      document.getElementById('modalDateInput').addEventListener('change', (e) => {
+        if (e.target.value) {
+          selectedDateISO = e.target.value;
+          updateModalFeeAndSlots();
+        }
+      });
+
+      document.getElementById('bookAnotherBtn').addEventListener('click', () => {
+        document.getElementById('bookingConfirmation').classList.add('hidden');
+        document.getElementById('bookingForm').classList.remove('hidden');
+      });
+
+      document.getElementById('bookingForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const m = getDict().modal;
+        const d = getDict();
+        const errBox = document.getElementById('formErrorBox');
+        const nameInput = document.getElementById('modalPatientName').value.trim();
+        const phoneInput = document.getElementById('modalPatientPhone').value.trim();
+        const notesInput = document.getElementById('modalNotes').value.trim();
+        const dateInputVal = document.getElementById('modalDateInput').value || selectedDateISO;
+        const serviceObj = d.services.items.find((x) => x.id === selectedServiceId) || d.services.items[0];
+
+        if (!nameInput || !phoneInput) {
+          errBox.textContent = m.errRequired;
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        errBox.classList.add('hidden');
+        document.getElementById('confirmSummaryCard').innerHTML = `
+          <div class="flex justify-between gap-2"><span class="text-slate-500">${m.summaryPatient}:</span><strong class="text-slate-900 text-right">${nameInput}</strong></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-500">${m.summaryPhone}:</span><strong class="text-slate-900 text-right">${phoneInput}</strong></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-500">${m.summaryService}:</span><strong class="text-slate-900 text-right">${serviceObj.title}</strong></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-500">${m.summaryFee}:</span><strong class="text-sky-900 text-right">${serviceObj.fee} (${serviceObj.duration})</strong></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-500">${m.summaryDateTime}:</span><strong class="text-slate-900 text-right">${dateInputVal} · ${selectedTimeSlot}</strong></div>
+          ${notesInput ? `<div class="pt-1.5 border-t border-slate-200/80"><span class="text-slate-500 block text-xs mb-0.5">${m.summaryNotes}:</span><p class="text-slate-800 text-xs">${notesInput}</p></div>` : ''}
+        `;
+
+        document.getElementById('bookingForm').classList.add('hidden');
+        document.getElementById('bookingConfirmation').classList.remove('hidden');
+      });
+
+      applyLanguage('en');
+      startSuiteCanvas();
+    });
+  </script>
+</body>
+</html>
