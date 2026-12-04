@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="pageTitle">Dr. Elena Vance, DDS, MS — Vance Dental Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Sans+Armenian:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Armenian"', 'system-ui', 'sans-serif'],
+            display: ['"Instrument Serif"', '"Noto Sans Armenian"', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+    body {
+      background-color: #faf9f6;
+      color: #0f172a;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-sky-100 selection:text-sky-900">
+
+  <!-- Illustrative Case Study Notice Banner -->
+  <div id="demoBanner" class="bg-slate-900 text-slate-200 text-xs border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 flex-wrap min-w-0">
+        <span id="demoBadgeText" class="inline-flex items-center rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider shrink-0">
+          Case Study Demo
+        </span>
+        <span id="demoBannerText" class="leading-snug">
+          Illustrative dental specialist prototype for Dr. Elena Vance, DDS, MS at Vance Dental Studio. All schedules, base fees, and booking confirmations are realistic sample data.
+        </span>
+      </div>
+      <button type="button" id="dismissBannerBtn" class="text-slate-400 hover:text-white text-xs font-medium underline underline-offset-2 min-h-[44px] px-2.5 flex items-center shrink-0 cursor-pointer">
+        Dismiss
+      </button>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-[#faf9f6]/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="#" class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none min-w-0">
+        <div id="brandLogoBox" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-sky-800 text-white flex items-center justify-center shadow-sm shrink-0">
+          <!-- Self-contained Brand Mark SVG -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 4c-3.5 0-5.5 2.2-5.5 5.3 0 2.5 1.1 4.7 1.8 7.2.4 1.3 1.7 1.3 2.1 0L12 12.5l1.6 4c.4 1.3 1.7 1.3 2.1 0 .7-2.5 1.8-4.7 1.8-7.2C17.5 6.2 15.5 4 12 4z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <span id="brandNameText" class="font-display text-xl sm:text-2xl tracking-tight text-slate-900 block leading-none truncate">Vance Dental Studio</span>
+          <span id="brandSubText" class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 block mt-0.5 truncate">Dr. Elena Vance, DDS, MS</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600" aria-label="Primary Navigation">
+        <a href="#specialist" id="navSpecialistLink" class="hover:text-slate-900 transition-colors py-2">Specialist</a>
+        <a href="#services" id="navServicesLink" class="hover:text-slate-900 transition-colors py-2">Services &amp; Fees</a>
+        <a href="#calendar-section" id="navCalendarLink" class="hover:text-slate-900 transition-colors py-2">Hours &amp; Calendar</a>
+        <a href="#suite-tour" id="navSuiteLink" class="hover:text-slate-900 transition-colors py-2">Suite Tour</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Trilingual Switcher (EN / ՀԱՅ / РУС) -->
+        <div class="inline-flex items-center rounded-xl bg-slate-100 p-1 border border-slate-200/90" role="group" aria-label="Language switcher" id="langSwitcher">
+          <button type="button" data-lang="en" class="lang-btn min-h-[36px] px-2.5 rounded-lg text-xs font-bold transition-all cursor-pointer">EN</button>
+          <button type="button" data-lang="hy" class="lang-btn min-h-[36px] px-2.5 rounded-lg text-xs font-bold transition-all cursor-pointer">ՀԱՅ</button>
+          <button type="button" data-lang="ru" class="lang-btn min-h-[36px] px-2.5 rounded-lg text-xs font-bold transition-all cursor-pointer">РУС</button>
+        </div>
+
+        <button type="button" id="navBookBtn" class="hidden sm:inline-flex items-center justify-center min-h-[44px] rounded-xl bg-sky-800 hover:bg-sky-900 text-white text-sm font-semibold px-4 py-2.5 shadow-sm transition-all cursor-pointer">
+          Book Visit
+        </button>
+
+        <!-- Mobile Menu Drawer Trigger -->
+        <button type="button" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 transition-colors cursor-pointer">
+          <svg id="menuIconOpen" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+          <svg id="menuIconClose" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawer" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-1 shadow-lg">
+      <a href="#specialist" class="drawer-nav-link flex items-center min-h-[44px] px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-sky-800" id="drawerSpecialistLink">Specialist</a>
+      <a href="#services" class="drawer-nav-link flex items-center min-h-[44px] px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-sky-800" id="drawerServicesLink">Services &amp; Fees</a>
+      <a href="#calendar-section" class="drawer-nav-link flex items-center min-h-[44px] px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-sky-800" id="drawerCalendarLink">Hours &amp; Calendar</a>
+      <a href="#suite-tour" class="drawer-nav-link flex items-center min-h-[44px] px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-sky-800" id="drawerSuiteLink">Suite Tour</a>
+      <div class="pt-2">
+        <button type="button" id="drawerBookBtn" class="w-full min-h-[44px] rounded-xl bg-sky-800 hover:bg-sky-900 text-white text-sm font-semibold px-4 py-2.5 shadow-sm transition-colors cursor-pointer">
+          Book Visit
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-8 pb-14 sm:pt-14 sm:pb-20 border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <!-- Left Column -->
+          <div class="lg:col-span-7 animate-fade-up">
+            <div class="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50 text-sky-900 px-3.5 py-1.5 text-xs font-semibold mb-4 sm:mb-5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span id="heroBadge">Prosthodontics, Implants &amp; Digital Smile Design</span>
+            </div>
+
+            <h1 id="heroTitle" class="font-display text-4xl sm:text-5xl lg:text-6xl text-slate-900 tracking-tight leading-[1.08] mb-4 sm:mb-5">
+              Restorative &amp; aesthetic dentistry with <span class="text-sky-800 italic">clinical precision.</span>
+            </h1>
+
+            <p id="heroSubtitle" class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mb-6 sm:mb-8">
+              Dr. Elena Vance, DDS, MS leads Vance Dental Studio with calm, transparent care—combining 3D CBCT diagnostics, conservative tooth preservation, and clear base pricing before treatment begins.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-8 sm:mb-10">
+              <button type="button" id="heroPrimaryBookBtn" class="min-h-[48px] rounded-xl bg-sky-800 hover:bg-sky-900 text-white font-semibold px-6 py-3.5 text-sm sm:text-base shadow-sm transition-all cursor-pointer">
+                Book an Appointment
+              </button>
+              <a href="#services" id="heroSecondaryCta" class="min-h-[48px] inline-flex items-center justify-center rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold px-6 py-3.5 text-sm sm:text-base transition-colors">
+                View Services &amp; Base Prices
+              </a>
+            </div>
+
+            <!-- Key Metrics Strip -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-slate-200/90 max-w-2xl">
+              <div class="bg-white/70 sm:bg-transparent rounded-xl sm:rounded-none p-3 sm:p-0 border sm:border-0 border-slate-200/70">
+                <strong id="stat1Val" class="font-display text-2xl sm:text-3xl text-slate-900 block leading-none">14+ Years</strong>
+                <span id="stat1Lbl" class="text-xs text-slate-500 mt-1 block">Restorative &amp; Prosthodontic Care</span>
+              </div>
+              <div class="bg-white/70 sm:bg-transparent rounded-xl sm:rounded-none p-3 sm:p-0 border sm:border-0 border-slate-200/70">
+                <strong id="stat2Val" class="font-display text-2xl sm:text-3xl text-slate-900 block leading-none">3D CBCT &amp; CAD</strong>
+                <span id="stat2Lbl" class="text-xs text-slate-500 mt-1 block">Digital Scans &amp; Guided Implants</span>
+              </div>
+              <div class="bg-white/70 sm:bg-transparent rounded-xl sm:rounded-none p-3 sm:p-0 border sm:border-0 border-slate-200/70">
+                <strong id="stat3Val" class="font-display text-2xl sm:text-3xl text-slate-900 block leading-none">EN · ՀԱՅ · РУС</strong>
+                <span id="stat3Lbl" class="text-xs text-slate-500 mt-1 block">Multilingual Patient Consultations</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Self-Contained Inline SVG Dental Specialist Spotlight -->
+          <div class="lg:col-span-5">
+            <div class="bg-white rounded-3xl border border-slate-200/90 shadow-xl shadow-slate-900/5 p-5 sm:p-7">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span id="spotlightTag" class="text-xs font-bold uppercase tracking-wider text-sky-900 bg-sky-50 border border-sky-200 px-3 py-1 rounded-lg">
+                  Lead Clinician
+                </span>
+                <span id="spotlightSub" class="text-xs font-medium text-slate-500">Vance Dental Studio</span>
+              </div>
+
+              <!-- Self-Contained Custom SVG Illustration -->
+              <div class="rounded-2xl bg-gradient-to-br from-sky-50 via-white to-slate-100 border border-slate-200/80 p-3 sm:p-4 mb-5">
+                <svg viewBox="0 0 380 205" class="w-full h-44 sm:h-48" role="img" aria-label="Dr. Elena Vance dental studio illustration">
+                  <rect x="6" y="6" width="368" height="193" rx="18" fill="#ffffff" stroke="#e0f2fe" stroke-width="1.5" />
+                  <!-- Left Portrait Badge of Dr. Elena Vance -->
+                  <rect x="20" y="22" width="128" height="161" rx="14" fill="#f0f9ff" stroke="#bae6fd" />
+                  <path d="M36 183c3-25 21-38 48-38s45 13 48 38H36z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+                  <path d="M68 145l16 20 16-20" fill="none" stroke="#0369a1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <rect x="76" y="122" width="16" height="22" rx="7" fill="#f2c4a2" />
+                  <circle cx="84" cy="96" r="24" fill="#f2c4a2" />
+                  <!-- Warm Auburn Hair -->
+                  <path d="M58 94c0-16 11-28 26-28s26 12 26 28c-4-9-13-13-26-13s-22 4-26 13z" fill="#6b2d18" />
+                  <circle cx="75" cy="96" r="2.2" fill="#1e293b" />
+                  <circle cx="93" cy="96" r="2.2" fill="#1e293b" />
+                  <path d="M78 106c3.5 3 8.5 3 12 0" fill="none" stroke="#9a3412" stroke-width="2" stroke-linecap="round" />
+                  <circle cx="128" cy="40" r="13" fill="#0369a1" />
+                  <text x="128" y="44" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif">DDS</text>
+
+                  <!-- Right Diagnostic & Care Summary Panels -->
+                  <rect x="162" y="22" width="198" height="46" rx="11" fill="#f8fafc" stroke="#e2e8f0" />
+                  <circle cx="182" cy="45" r="9" fill="#e0f2fe" />
+                  <path d="M182 40c-2.2 0-3.5 1.4-3.5 3.4 0 1.6.7 3.1 1.2 4.8.3.9 1.1.9 1.4 0l.9-2.5.9 2.5c.3.9 1.1.9 1.4 0 .5-1.7 1.2-3.2 1.2-4.8 0-2-1.3-3.4-3.5-3.4z" fill="#0369a1" />
+                  <text x="199" y="42" font-size="11" font-weight="700" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif">Dr. Elena Vance, DDS, MS</text>
+                  <text x="199" y="57" font-size="9.5" font-weight="500" fill="#475569" font-family="Plus Jakarta Sans, sans-serif">Prosthodontics &amp; Implantology</text>
+
+                  <rect x="162" y="78" width="198" height="46" rx="11" fill="#f8fafc" stroke="#e2e8f0" />
+                  <circle cx="182" cy="101" r="9" fill="#dcfce7" />
+                  <path d="M178 101l3 3 5-6" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  <text x="199" y="98" font-size="11" font-weight="700" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif">Upfront Base Pricing</text>
+                  <text x="199" y="113" font-size="9.5" font-weight="500" fill="#475569" font-family="Plus Jakarta Sans, sans-serif">Written plan before every visit</text>
+
+                  <rect x="162" y="134" width="198" height="49" rx="11" fill="#0369a1" />
+                  <text x="261" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif">Mon – Sat Appointments</text>
+                  <text x="261" y="171" text-anchor="middle" font-size="9.5" font-weight="500" fill="#bae6fd" font-family="Plus Jakarta Sans, sans-serif">Digital Scan · Gentle Hygiene · Crowns</text>
+                </svg>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 pt-1">
+                <div>
+                  <span id="spotlightHoursLabel" class="text-xs text-slate-500 block">Clinic Hours</span>
+                  <strong id="spotlightHoursValue" class="text-xs sm:text-sm font-bold text-slate-900">Mon–Fri 08:30–19:00 · Sat 09:00–15:00</strong>
+                </div>
+                <button type="button" id="spotlightBookBtn" class="min-h-[44px] px-4 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 text-xs sm:text-sm font-bold transition-colors cursor-pointer shrink-0">
+                  Schedule →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Specialist Profile & Credentials Section -->
+    <section id="specialist" class="py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-8 sm:mb-10">
+          <span id="bioEyebrow" class="text-xs font-bold uppercase tracking-widest text-sky-800 block mb-2">Specialist Profile</span>
+          <h2 id="bioHeading" class="font-display text-3xl sm:text-4xl text-slate-900">Meet Dr. Elena Vance, DDS, MS</h2>
+          <p id="bioSubheading" class="text-slate-600 mt-2 text-sm sm:text-base">
+            Board-trained prosthodontist and restorative dentist focused on durable bite function, natural tooth aesthetics, and unhurried appointments.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 lg:p-10 shadow-sm">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="credBadge1" class="text-xs font-bold bg-sky-50 text-sky-900 border border-sky-200 px-3 py-1 rounded-full">DDS · Restorative Dentistry</span>
+                <span id="credBadge2" class="text-xs font-bold bg-emerald-50 text-emerald-900 border border-emerald-200 px-3 py-1 rounded-full">MS · Prosthodontic Biomaterials</span>
+              </div>
+              <h3 id="bioCardTitle" class="font-display text-2xl sm:text-3xl text-slate-900">Conservative Care Built Around Long-Term Function</h3>
+              <p id="bioParagraph1" class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                Dr. Elena Vance founded Vance Dental Studio to replace rushed multi-chair clinics with calm, one-on-one restorative appointments. Every treatment starts with high-resolution digital diagnostics and a clear conversation about priorities, timelines, and base fees.
+              </p>
+              <p id="bioParagraph2" class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                Whether restoring a single fractured molar with a biomimetic ceramic onlay, planning a guided dental implant, or refreshing enamel with ultrasonic hygiene, consultations are conducted smoothly in English, Armenian, or Russian.
+              </p>
+            </div>
+
+            <div class="lg:col-span-5 bg-[#faf9f6] rounded-2xl border border-slate-200/80 p-5 sm:p-6 space-y-4">
+              <h4 id="highlightsCardTitle" class="text-xs font-bold uppercase tracking-widest text-sky-900">Clinical Pillars</h4>
+              <ul id="clinicalPillarsList" class="space-y-3 text-sm text-slate-700">
+                <!-- Populated dynamically by JS -->
+              </ul>
+              <div class="pt-3 border-t border-slate-200/80 flex items-center justify-between gap-2">
+                <span id="spokenLangsLabel" class="text-xs font-semibold text-slate-500">Languages: EN · ՀԱՅ · РУС</span>
+                <button type="button" id="bioBookBtn" class="min-h-[44px] px-4 rounded-xl bg-sky-800 hover:bg-sky-900 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+                  Book Consult
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dental Services & Base Pricing Section -->
+    <section id="services" class="py-14 sm:py-20 bg-white border-y border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div class="max-w-2xl">
+            <span id="servicesEyebrow" class="text-xs font-bold uppercase tracking-widest text-sky-800 block mb-2">Treatment Menu &amp; Base Prices</span>
+            <h2 id="servicesHeading" class="font-display text-3xl sm:text-4xl text-slate-900">Dental Services &amp; Transparent Base Fees</h2>
+            <p id="servicesSubheading" class="text-slate-600 mt-2 text-sm sm:text-base">
+              Illustrative base pricing and session durations for case-study reference. Final clinical fees are confirmed after diagnostic imaging.
+            </p>
+          </div>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-6" id="serviceCategoryTabs" role="tablist" aria-label="Service categories">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Weekly Clinic Hours & Interactive Calendar Availability Section -->
+    <section id="calendar-section" class="py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-8 sm:mb-10">
+          <span id="calendarEyebrow" class="text-xs font-bold uppercase tracking-widest text-sky-800 block mb-2">Schedule &amp; Live Slot Picker</span>
+          <h2 id="calendarHeading" class="font-display text-3xl sm:text-4xl text-slate-900">Weekly Clinic Hours &amp; Availability Calendar</h2>
+          <p id="calendarSubheading" class="text-slate-600 mt-2 text-sm sm:text-base">
+            Review weekly studio hours or pick an upcoming date and time slot below to launch a pre-filled appointment request.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Weekly Clinic Hours Card -->
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-7">
+            <h3 id="weeklyHoursTitle" class="font-display text-2xl sm:text-3xl text-slate-900 mb-4">Weekly Clinic Hours</h3>
+            <div id="weeklyHoursTable" class="divide-y divide-slate-100 text-sm">
+              <!-- Populated dynamically by JS -->
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 text-xs text-slate-500 leading-relaxed" id="hoursFootNote">
+              * Dedicated blocks are reserved each weekday for restorative consultations and urgent discomfort relief.
+            </div>
+          </div>
+
+          <!-- Interactive Date & Time Slot Calendar Card -->
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-7">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+              <div>
+                <h3 id="interactiveCalTitle" class="font-display text-2xl sm:text-3xl text-slate-900">Select Date &amp; Time Slot</h3>
+                <p id="interactiveCalDesc" class="text-xs sm:text-sm text-slate-500 mt-0.5">Choose an open clinic day to inspect available chair times.</p>
+              </div>
+              <span id="selectedDateBadge" class="inline-flex items-center self-start sm:self-auto rounded-xl bg-sky-50 text-sky-900 border border-sky-200 px-3 py-1.5 text-xs font-bold">
+                <!-- Populated by JS -->
+              </span>
+            </div>
+
+            <!-- 7-Day Interactive Strip -->
+            <div id="calendarDaysStrip" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2 mb-6" role="group" aria-label="Upcoming clinic dates">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Available Time Slots for Selected Date -->
+            <div class="pt-4 border-t border-slate-100">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span id="slotsLabel" class="text-xs font-bold uppercase tracking-wider text-slate-500">Available Appointment Times</span>
+                <span id="slotsCountText" class="text-xs font-semibold text-emerald-700"></span>
+              </div>
+              <div id="calendarTimeSlotsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-6">
+                <!-- Populated by JS -->
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-slate-100">
+                <p id="selectionSummaryText" class="text-xs sm:text-sm text-slate-600 font-medium">
+                  <!-- Populated by JS -->
+                </p>
+                <button type="button" id="reserveSelectedSlotBtn" class="min-h-[44px] rounded-xl bg-sky-800 hover:bg-sky-900 text-white text-sm font-semibold px-5 py-2.5 shadow-sm transition-colors cursor-pointer shrink-0">
+                  Continue to Booking →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Suite Tour (HTML5 Canvas Animated Visualizer) -->
+    <section id="suite-tour" class="py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-xl overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5 space-y-4">
+              <span id="suiteEyebrow" class="inline-flex items-center rounded-full bg-white/10 border border-white/15 px-3 py-1 text-xs font-semibold text-sky-300">
+                Interactive Suite Tour
+              </span>
+              <h2 id="suiteHeading" class="font-display text-3xl sm:text-4xl text-white leading-tight">
+                Inside Vance Dental Studio
+              </h2>
+              <p id="suiteDesc" class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Switch between our 3D diagnostic scan view and restorative chair environment to see how the studio is structured.
+              </p>
+
+              <div class="flex flex-wrap gap-2 pt-1" role="group" aria-label="Suite tour modes">
+                <button type="button" id="modeScanBtn" class="min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold bg-sky-600 text-white transition-colors cursor-pointer">
+                  3D CBCT &amp; Scan Bay
+                </button>
+                <button type="button" id="modeChairBtn" class="min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 text-slate-300 hover:bg-white/20 transition-colors cursor-pointer">
+                  Restorative Suite
+                </button>
+              </div>
+
+              <ul id="suiteFeatureList" class="space-y-2 pt-2 text-xs sm:text-sm text-slate-300 border-t border-white/10">
+                <!-- Populated dynamically by JS -->
+              </ul>
+            </div>
+
+            <div class="lg:col-span-7">
+              <div class="rounded-2xl overflow-hidden border border-white/15 bg-slate-950">
+                <canvas id="dentalSuiteCanvas" class="w-full h-[250px] sm:h-[310px] block"></canvas>
+                <div class="px-4 py-3 bg-slate-950 border-t border-white/10 flex items-center justify-between gap-3 text-xs text-slate-400">
+                  <span id="canvasStatusText" class="truncate">Vance Dental Studio · Suite 01 Telemetry Active</span>
+                  <button type="button" id="toggleCanvasBtn" class="min-h-[36px] px-2.5 text-sky-300 hover:text-sky-200 font-semibold shrink-0 cursor-pointer">
+                    Pause
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+      <div class="flex items-center gap-2 flex-wrap justify-center sm:justify-start">
+        <span class="font-display text-lg text-slate-900">Vance Dental Studio</span>
+        <span>·</span>
+        <span id="footerTagline">Dr. Elena Vance, DDS, MS · Case-Study Dental Prototype</span>
+      </div>
+      <div id="footerNote" class="text-xs text-slate-400 text-center sm:text-right">
+        Illustrative sample data only — no real medical records are stored.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Trilingual Appointment Booking & Confirmation Modal -->
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-xl overflow-hidden my-auto animate-fade-up">
+      <div class="px-5 sm:px-6 py-4 sm:py-5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-3">
+        <div>
+          <span id="modalEyebrow" class="text-[11px] font-bold uppercase tracking-widest text-sky-800 block">Vance Dental Studio</span>
+          <h3 id="modalTitle" class="font-display text-2xl sm:text-3xl text-slate-900">Book an Appointment</h3>
+        </div>
+        <button type="button" id="closeModalBtn" aria-label="Close modal" class="w-11 h-11 rounded-full bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center justify-center shrink-0 cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <form id="bookingForm" class="p-5 sm:p-6 space-y-4" novalidate>
+        <div id="formErrorBox" class="hidden rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium px-4 py-3"></div>
+
+        <div>
+          <label id="lblService" for="modalServiceSelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+            Dental Service &amp; Base Fee
+          </label>
+          <select id="modalServiceSelect" class="w-full min-h-[44px] rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-700">
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label id="lblDate" for="modalDateInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+              Appointment Date
+            </label>
+            <input type="date" id="modalDateInput" class="w-full min-h-[44px] rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-700" />
+          </div>
+
+          <div>
+            <span id="lblTime" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+              Selected Time Slot
+            </span>
+            <div id="modalSlotPills" class="grid grid-cols-2 gap-1.5">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label id="lblPatientName" for="modalPatientName" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+              Full Name *
+            </label>
+            <input type="text" id="modalPatientName" required class="w-full min-h-[44px] rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-700" />
+          </div>
+
+          <div>
+            <label id="lblPatientContact" for="modalPatientContact" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+              Phone or Email *
+            </label>
+            <input type="text" id="modalPatientContact" required class="w-full min-h-[44px] rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-700" />
+          </div>
+        </div>
+
+        <div>
+          <label id="lblPatientNotes" for="modalPatientNotes" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+            Notes (Optional)
+          </label>
+          <textarea id="modalPatientNotes" rows="2" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-700"></textarea>
+        </div>
+
+        <div class="pt-2 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5">
+          <button type="button" id="cancelModalBtn" class="min-h-[44px] rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold px-4 py-2.5 text-sm cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" id="confirmBookingBtn" class="min-h-[44px] rounded-xl bg-sky-800 hover:bg-sky-900 text-white font-semibold px-6 py-2.5 text-sm shadow-sm cursor-pointer">
+            Confirm Request
+          </button>
+        </div>
+      </form>
+
+      <!-- Confirmation Receipt -->
+      <div id="bookingReceipt" class="hidden p-6 sm:p-8 text-center space-y-5">
+        <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-2xl font-bold">
+          ✓
+        </div>
+        <div>
+          <span id="receiptBadge" class="text-xs font-bold uppercase tracking-widest text-emerald-700">Illustrative Reservation</span>
+          <h4 id="receiptHeading" class="font-display text-3xl text-slate-900 mt-1">Appointment Request Confirmed</h4>
+          <p class="text-xs text-slate-500 mt-1">
+            <span id="receiptRefLabel">Reference ID</span>: <strong id="receiptRefCode" class="text-slate-800">VD-2026-4910</strong>
+          </p>
+        </div>
+
+        <div id="receiptDetailsBox" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-left text-sm space-y-2">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 pt-2">
+          <button type="button" id="newBookingBtn" class="min-h-[44px] rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold px-4 py-2.5 text-sm cursor-pointer">
+            Book Another Visit
+          </button>
+          <button type="button" id="doneReceiptBtn" class="min-h-[44px] rounded-xl bg-sky-800 hover:bg-sky-900 text-white font-semibold px-6 py-2.5 text-sm cursor-pointer">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. TRILINGUAL TRANSLATIONS & DENTAL CASE-STUDY DATA (EN / ՀԱՅ / РУС)
+    // =========================================================================
+    const I18N = {
+      en: {
+        pageTitle: 'Dr. Elena Vance, DDS, MS — Vance Dental Studio',
+        demoBadge: 'Case Study Demo',
+        demoBanner: 'Illustrative dental specialist prototype for Dr. Elena Vance, DDS, MS at Vance Dental Studio. All schedules, base fees, and booking confirmations are realistic sample data.',
+        dismiss: 'Dismiss',
+        brandName: 'Vance Dental Studio',
+        brandSub: 'Dr. Elena Vance, DDS, MS',
+        navSpecialist: 'Specialist',
+        navServices: 'Services & Fees',
+        navCalendar: 'Hours & Calendar',
+        navSuite: 'Suite Tour',
+        bookVisit: 'Book Visit',
+        heroBadge: 'Prosthodontics, Implants & Digital Smile Design',
+        heroTitle: 'Restorative &amp; aesthetic dentistry with <span class="text-sky-800 italic">clinical precision.</span>',
+        heroSubtitle: 'Dr. Elena Vance, DDS, MS leads Vance Dental Studio with calm, transparent care—combining 3D CBCT diagnostics, conservative tooth preservation, and clear base pricing before treatment begins.',
+        bookAppointment: 'Book an Appointment',
+        viewServicesFees: 'View Services & Base Prices',
+        stat1Val: '14+ Years',
+        stat1Lbl: 'Restorative & Prosthodontic Care',
+        stat2Val: '3D CBCT & CAD',
+        stat2Lbl: 'Digital Scans & Guided Implants',
+        stat3Val: 'EN · ՀԱՅ · РУС',
+        stat3Lbl: 'Multilingual Patient Consultations',
+        spotlightTag: 'Lead Clinician',
+        spotlightSub: 'Vance Dental Studio',
+        spotlightHoursLabel: 'Clinic Hours',
+        spotlightHoursValue: 'Mon–Fri 08:30–19:00 · Sat 09:00–15:00',
+        scheduleArrow: 'Schedule →',
+        bioEyebrow: 'Specialist Profile',
+        bioHeading: 'Meet Dr. Elena Vance, DDS, MS',
+        bioSubheading: 'Board-trained prosthodontist and restorative dentist focused on durable bite function, natural tooth aesthetics, and unhurried appointments.',
+        credBadge1: 'DDS · Restorative Dentistry',
+        credBadge2: 'MS · Prosthodontic Biomaterials',
+        bioCardTitle: 'Conservative Care Built Around Long-Term Function',
+        bioParagraph1: 'Dr. Elena Vance founded Vance Dental Studio to replace rushed multi-chair clinics with calm, one-on-one restorative appointments. Every treatment starts with high-resolution digital diagnostics and a clear conversation about priorities, timelines, and base fees.',
+        bioParagraph2: 'Whether restoring a single fractured molar with a biomimetic ceramic onlay, planning a guided dental implant, or refreshing enamel with ultrasonic hygiene, consultations are conducted smoothly in English, Armenian, or Russian.',
+        highlightsCardTitle: 'Clinical Pillars',
+        pillars: [
+          '3D intraoral scanning & low-dose imaging without messy traditional putty trays',
+          'Written treatment options & base fees reviewed upfront with zero pressure',
+          'Gentle local anesthesia & quiet, appointment-only clinical suites'
+        ],
+        spokenLangsLabel: 'Languages: EN · ՀԱՅ · РУС',
+        bookConsult: 'Book Consult',
+        servicesEyebrow: 'Treatment Menu & Base Prices',
+        servicesHeading: 'Dental Services & Transparent Base Fees',
+        servicesSubheading: 'Illustrative base pricing and session durations for case-study reference. Final clinical fees are confirmed after diagnostic imaging.',
+        categories: {
+          all: 'All Services',
+          preventive: 'Diagnostics & Hygiene',
+          restorative: 'Crowns, Implants & Fillings',
+          aesthetic: 'Aesthetics & Aligners'
+        },
+        selectServiceBtn: 'Book This Service',
+        calendarEyebrow: 'Schedule & Live Slot Picker',
+        calendarHeading: 'Weekly Clinic Hours & Availability Calendar',
+        calendarSubheading: 'Review weekly studio hours or pick an upcoming date and time slot below to launch a pre-filled appointment request.',
+        weeklyHoursTitle: 'Weekly Clinic Hours',
+        weeklyHours: [
+          { day: 'Monday', hours: '08:30 AM – 07:00 PM' },
+          { day: 'Tuesday', hours: '08:30 AM – 07:00 PM' },
+          { day: 'Wednesday', hours: '08:30 AM – 07:00 PM' },
+          { day: 'Thursday', hours: '08:30 AM – 07:00 PM' },
+          { day: 'Friday', hours: '08:30 AM – 06:00 PM' },
+          { day: 'Saturday', hours: '09:00 AM – 03:00 PM' },
+          { day: 'Sunday', hours: 'Closed (Urgent Triage On-Call)' }
+        ],
+        hoursFootNote: '* Dedicated blocks are reserved each weekday for restorative consultations and urgent discomfort relief.',
+        interactiveCalTitle: 'Select Date & Time Slot',
+        interactiveCalDesc: 'Choose an open clinic day to inspect available chair times.',
+        slotsLabel: 'Available Appointment Times',
+        closedDayLabel: 'Closed on Sundays — select Mon–Sat for chair slots.',
+        slotsAvailableSuffix: 'open slots',
+        continueToBooking: 'Continue to Booking →',
+        selectionSummary: (dateStr, slotStr) =>
+          slotStr
+            ? `Selected: ${dateStr} at ${slotStr} with Dr. Elena Vance, DDS, MS`
+            : `Selected date: ${dateStr} (no open slots on Sunday)`,
+        suiteEyebrow: 'Interactive Suite Tour',
+        suiteHeading: 'Inside Vance Dental Studio',
+        suiteDesc: 'Switch between our 3D diagnostic scan view and restorative chair environment to see how the studio is structured.',
+        modeScanBtn: '3D CBCT & Scan Bay',
+        modeChairBtn: 'Restorative Suite',
+        suiteFeatures: {
+          scan: [
+            'Optical 3D intraoral impressions & digital bite mapping in under 3 minutes',
+            'Chairside high-definition screen for co-viewing enamel & root details',
+            'Low-dose digital imaging integrated directly into care planning'
+          ],
+          chair: [
+            'Ergonomic memory-foam chair with acoustic isolation & calming lighting',
+            'Warm-water ultrasonic hygiene & biomimetic adhesive bonding station',
+            'Strict instrument sterilization & HEPA H14 suite air turnover'
+          ]
+        },
+        canvasScanTitle: 'Suite 01 · 3D Digital Scan & Diagnostics',
+        canvasChairTitle: 'Suite 02 · Restorative & Prosthodontic Chair',
+        canvasTelemetrySub: 'HEPA H14 Air · 21.5°C · Dr. Elena Vance, DDS, MS',
+        pauseBtn: 'Pause',
+        resumeBtn: 'Resume',
+        footerTagline: 'Dr. Elena Vance, DDS, MS · Case-Study Dental Prototype',
+        footerNote: 'Illustrative sample data only — no real medical records are stored.',
+        modalEyebrow: 'Vance Dental Studio',
+        modalTitle: 'Book an Appointment',
+        lblService: 'Dental Service & Base Fee',
+        lblDate: 'Appointment Date',
+        lblTime: 'Selected Time Slot',
+        lblPatientName: 'Full Name *',
+        phPatientName: 'e.g., Aram Khachatryan',
+        lblPatientContact: 'Phone or Email *',
+        phPatientContact: 'e.g., +374 91 000 000 or name@example.com',
+        lblPatientNotes: 'Notes (Optional)',
+        phPatientNotes: 'Tooth sensitivity, preferred language (EN / ՀԱՅ / РУС), or questions...',
+        cancelBtn: 'Cancel',
+        confirmRequestBtn: 'Confirm Request',
+        errRequired: 'Please enter your full name, contact information, and a valid clinic date.',
+        receiptBadge: 'Illustrative Reservation',
+        receiptHeading: 'Appointment Request Confirmed',
+        receiptRefLabel: 'Reference ID',
+        recService: 'Service',
+        recBaseFee: 'Base Fee',
+        recDateTime: 'Date & Time',
+        recPatient: 'Patient',
+        recLanguage: 'Language',
+        bookAnotherBtn: 'Book Another Visit',
+        doneBtn: 'Done',
+        services: [
+          {
+            id: 'exam-3d',
+            cat: 'preventive',
+            title: 'Comprehensive Oral Exam & 3D Scan',
+            duration: '60 min',
+            price: '$145',
+            desc: 'Full gum and bite evaluation, 3D intraoral digital scan, and clear treatment roadmap.'
+          },
+          {
+            id: 'ultrasonic-hygiene',
+            cat: 'preventive',
+            title: 'Guided Biofilm & Ultrasonic Hygiene',
+            duration: '45 min',
+            price: '$120',
+            desc: 'Warm-water ultrasonic scaling, gentle air polishing, and enamel remineralization finish.'
+          },
+          {
+            id: 'ceramic-crown',
+            cat: 'restorative',
+            title: 'Monolithic Ceramic Crown / Onlay (Base)',
+            duration: '75 min',
+            price: '$980',
+            desc: 'Custom-shaded high-strength lithium disilicate restoration engineered for natural bite forces.'
+          },
+          {
+            id: 'composite-bonding',
+            cat: 'restorative',
+            title: 'Conservative Composite Restoration (Base)',
+            duration: '45 min',
+            price: '$185',
+            desc: 'Tooth-colored layered resin restoration preserving healthy surrounding tooth structure.'
+          },
+          {
+            id: 'implant-consult',
+            cat: 'restorative',
+            title: '3D Guided Implant Consultation (Base)',
+            duration: '50 min',
+            price: '$220',
+            desc: 'Bone volume assessment, surgical guide planning, and phased implant cost breakdown.'
+          },
+          {
+            id: 'aligner-plan',
+            cat: 'aesthetic',
+            title: 'Clear Aligner & Smile Simulation',
+            duration: '45 min',
+            price: '$160',
+            desc: 'Digital alignment preview, crowding assessment, and staged orthodontic treatment outline.'
+          }
+        ]
+      },
+
+      hy: {
+        pageTitle: 'Դոկտոր Ելենա Վանս, DDS, MS — Վանս Ստոմատոլոգիական Ստուդիա',
+        demoBadge: 'Ցուցադրական Նախագիծ',
+        demoBanner: 'Սա Դոկտոր Ելենա Վանսի (DDS, MS) «Վանս Ստոմատոլոգիական Ստուդիա»-ի օրինակելի կայքն է։ Ժամանակացույցը, բազային գները և ամրագրումները ցուցադրական են։',
+        dismiss: 'Փակել',
+        brandName: 'Վանս Ստոմատոլոգիա',
+        brandSub: 'Դոկտոր Ելենա Վանս, DDS, MS',
+        navSpecialist: 'Մասնագետ',
+        navServices: 'Ծառայություններ',
+        navCalendar: 'Ժամեր և Օրացույց',
+        navSuite: 'Սրահի Տեսք',
+        bookVisit: 'Ամրագրել',
+        heroBadge: 'Օրթոպեդիկ Ստոմատոլոգիա, Իմպլանտներ և Թվային Դիզայն',
+        heroTitle: 'Վերականգնողական և գեղագիտական ստոմատոլոգիա՝ <span class="text-sky-800 italic">բարձր ճշգրտությամբ։</span>',
+        heroSubtitle: 'Դոկտոր Ելենա Վանսը «Վանս Ստոմատոլոգիական Ստուդիա»-ում առաջարկում է հանգիստ և թափանցիկ խնամք՝ 3D ախտորոշմամբ, ատամների խնայողական պահպանմամբ և բազային գների նախապես հստակ ներկայացմամբ։',
+        bookAppointment: 'Ամրագրել Այց',
+        viewServicesFees: 'Ծառայություններ և Գներ',
+        stat1Val: '14+ Տարի',
+        stat1Lbl: 'Վերականգնողական և Օրթոպեդիկ Փորձ',
+        stat2Val: '3D CBCT և CAD',
+        stat2Lbl: 'Թվային Սկանավորում և Իմպլանտներ',
+        stat3Val: 'EN · ՀԱՅ · РУС',
+        stat3Lbl: 'Խորհրդատվություն 3 Լեզվով',
+        spotlightTag: 'Գլխավոր Բժիշկ',
+        spotlightSub: 'Վանս Ստոմատոլոգիական Ստուդիա',
+        spotlightHoursLabel: 'Աշխատանքային Ժամեր',
+        spotlightHoursValue: 'Երկ–Ուրբ 08:30–19:00 · Շաբ 09:00–15:00',
+        scheduleArrow: 'Ամրագրել →',
+        bioEyebrow: 'Մասնագետի Մասին',
+        bioHeading: 'Ծանոթացեք Դոկտոր Ելենա Վանսի հետ (DDS, MS)',
+        bioSubheading: 'Օրթոպեդ-ստոմատոլոգ՝ կենտրոնացած կծվածքի ամրության, բնական գեղագիտության և անշտապ անհատական այցերի վրա։',
+        credBadge1: 'DDS · Վերականգնողական Ստոմատոլոգիա',
+        credBadge2: 'MS · Ստոմատոլոգիական Բիոնյութեր',
+        bioCardTitle: 'Խնայողական Բուժում՝ Երկարաժամկետ Արդյունքի Համար',
+        bioParagraph1: 'Դոկտոր Ելենա Վանսը հիմնել է ստուդիան՝ ապահովելու հանգիստ, առանց շտապողականության բուժում։ Յուրաքանչյուր այց սկսվում է թվային ախտորոշմամբ և բուժման փուլերի ու բազային գների հստակ քննարկմամբ։',
+        bioParagraph2: 'Կերամիկական ներդիրի կամ պսակի տեղադրում, ուղղորդվող իմպլանտացիա կամ ուլտրաձայնային հիգիենա՝ խորհրդատվությունն անցնում է հայերեն, անգլերեն կամ ռուսերեն։',
+        highlightsCardTitle: 'Կլինիկական Սկզբունքներ',
+        pillars: [
+          '3D ներբերանային սկանավորում՝ առանց տհաճ դրոշմային զանգվածների',
+          'Բուժման տարբերակների և բազային գների գրավոր հստակեցում նախապես',
+          'Նրբազգաց տեղային անզգայացում և հանգիստ աշխատանքային սրահներ'
+        ],
+        spokenLangsLabel: 'Լեզուներ՝ ՀԱՅ · EN · РУС',
+        bookConsult: 'Խորհրդատվություն',
+        servicesEyebrow: 'Բուժական Ցանկ և Բազային Գներ',
+        servicesHeading: 'Ստոմատոլոգիական Ծառայություններ և Բազային Գներ',
+        servicesSubheading: 'Ցուցադրական բազային գներ և տևողություններ։ Վերջնական պլանը հաստատվում է ախտորոշիչ հետազոտությունից հետո։',
+        categories: {
+          all: 'Բոլոր Ծառայությունները',
+          preventive: 'Ախտորոշում և Հիգիենա',
+          restorative: 'Պսակներ, Իմպլանտներ և Պլոմբում',
+          aesthetic: 'Գեղագիտություն և Էլայներներ'
+        },
+        selectServiceBtn: 'Ամրագրել Ծառայությունը',
+        calendarEyebrow: 'Ժամանակացույց և Օրացույց',
+        calendarHeading: 'Շաբաթական Աշխատանքային Ժամեր և Հասանելի Ժամեր',
+        calendarSubheading: 'Տեսեք շաբաթական աշխատանքային ժամերը կամ ընտրեք հարմար օր և ժամ՝ ամրագրման պատուհանը բացելու համար։',
+        weeklyHoursTitle: 'Շաբաթական Աշխատանքային Ժամեր',
+        weeklyHours: [
+          { day: 'Երկուշաբթի', hours: '08:30 – 19:00' },
+          { day: 'Երեքշաբթի', hours: '08:30 – 19:00' },
+          { day: 'Չորեքշաբթի', hours: '08:30 – 19:00' },
+          { day: 'Հինգշաբթի', hours: '08:30 – 19:00' },
+          { day: 'Ուրբաթ', hours: '08:30 – 18:00' },
+          { day: 'Շաբաթ', hours: '09:00 – 15:00' },
+          { day: 'Կիրակի', hours: 'Փակ է (Անհետաձգելի կապ)' }
+        ],
+        hoursFootNote: '* Աշխատանքային օրերին նախատեսված են հատուկ ժամեր խորհրդատվությունների և սուր ցավի դեպքերի համար։',
+        interactiveCalTitle: 'Ընտրեք Ամսաթիվ և Ժամ',
+        interactiveCalDesc: 'Ընտրեք բաց աշխատանքային օր՝ ազատ ժամերը տեսնելու համար։',
+        slotsLabel: 'Հասանելի Ժամեր',
+        closedDayLabel: 'Կիրակի օրերին պլանային ընդունելություն չկա՝ ընտրեք Երկ–Շաբ։',
+        slotsAvailableSuffix: 'ազատ ժամ',
+        continueToBooking: 'Շարունակել Ամրագրումը →',
+        selectionSummary: (dateStr, slotStr) =>
+          slotStr
+            ? `Ընտրված է՝ ${dateStr}, ժամը ${slotStr} · Դոկտոր Ելենա Վանս`
+            : `Ընտրված ամսաթիվ՝ ${dateStr} (կիրակի օրը ազատ ժամեր չկան)`,
+        suiteEyebrow: 'Սրահի Ինտերակտիվ Տեսք',
+        suiteHeading: 'Վանս Ստոմատոլոգիական Ստուդիայի Ներսում',
+        suiteDesc: 'Փոխարկեք 3D սկանավորման և բուժական աթոռի ռեժիմները՝ ծանոթանալու ստուդիայի կառուցվածքին։',
+        modeScanBtn: '3D Սկանավորման Սրահ',
+        modeChairBtn: 'Բուժական Աթոռ',
+        suiteFeatures: {
+          scan: [
+            'Օպտիկական 3D թվային դրոշմներ և կծվածքի քարտեզագրում մինչև 3 րոպեում',
+            'Բարձր հստակության էկրան՝ արդյունքները միասին դիտելու համար',
+            'Ցածր ճառագայթմամբ թվային պատկերում բուժման պլանավորման համար'
+          ],
+          chair: [
+            'Էրգոնոմիկ աթոռ՝ ձայնամեկուսացմամբ և հանգստացնող լուսավորությամբ',
+            'Տաք ջրով ուլտրաձայնային հիգիենա և ադհեզիվ վերականգնման հանգույց',
+            'Գործիքների խիստ մանրէազերծում և HEPA H14 օդափոխություն'
+          ]
+        },
+        canvasScanTitle: 'Սրահ 01 · 3D Թվային Սկանավորում և Ախտորոշում',
+        canvasChairTitle: 'Սրահ 02 · Վերականգնողական Ստոմատոլոգիական Աթոռ',
+        canvasTelemetrySub: 'HEPA H14 Օդ · 21.5°C · Դոկտոր Ելենա Վանս, DDS, MS',
+        pauseBtn: 'Դադար',
+        resumeBtn: 'Շարունակել',
+        footerTagline: 'Դոկտոր Ելենա Վանս, DDS, MS · Ցուցադրական Կայք',
+        footerNote: 'Միայն ցուցադրական տվյալներ՝ իրական բժշկական գրառումներ չեն պահպանվում։',
+        modalEyebrow: 'Վանս Ստոմատոլոգիական Ստուդիա',
+        modalTitle: 'Ամրագրել Այցելություն',
+        lblService: 'Ծառայություն և Բազային Գին',
+        lblDate: 'Այցի Ամսաթիվ',
+        lblTime: 'Ընտրված Ժամը',
+        lblPatientName: 'Անուն Ազգանուն *',
+        phPatientName: 'Օրինակ՝ Արամ Խաչատրյան',
+        lblPatientContact: 'Հեռախոս կամ Էլ․ փոստ *',
+        phPatientContact: 'Օրինակ՝ +374 91 000 000 կամ name@example.com',
+        lblPatientNotes: 'Նշումներ (Ըստ ցանկության)',
+        phPatientNotes: 'Ատամի զգայունություն, նախընտրելի լեզու (ՀԱՅ / EN / РУС) կամ հարցեր...',
+        cancelBtn: 'Չեղարկել',
+        confirmRequestBtn: 'Հաստատել Հայտը',
+        errRequired: 'Խնդրում ենք լրացնել անունը, կոնտակտային տվյալները և աշխատանքային ամսաթիվը։',
+        receiptBadge: 'Ցուցադրական Ամրագրում',
+        receiptHeading: 'Այցի Հայտը Հաստատված է',
+        receiptRefLabel: 'Հղման Համար',
+        recService: 'Ծառայություն',
+        recBaseFee: 'Բազային Գին',
+        recDateTime: 'Ամսաթիվ և Ժամ',
+        recPatient: 'Այցելու',
+        recLanguage: 'Լեզու',
+        bookAnotherBtn: 'Ամրագրել Այլ Այց',
+        doneBtn: 'Պատրաստ է',
+        services: [
+          {
+            id: 'exam-3d',
+            cat: 'preventive',
+            title: 'Համապարփակ Զննում և 3D Սկանավորում',
+            duration: '60 րոպե',
+            price: '$145',
+            desc: 'Լնդերի և կծվածքի մանրակրկիտ ստուգում, 3D ներբերանային սկանավորում և բուժման պլան։'
+          },
+          {
+            id: 'ultrasonic-hygiene',
+            cat: 'preventive',
+            title: 'Ուլտրաձայնային Հիգիենա և Բիոթաղանթի Մաքրում',
+            duration: '45 րոպե',
+            price: '$120',
+            desc: 'Տաք ջրով ուլտրաձայնային մաքրում, նուրբ փայլեցում և էմալի հանքայնացում։'
+          },
+          {
+            id: 'ceramic-crown',
+            cat: 'restorative',
+            title: 'Մոնոլիտ Կերամիկական Պսակ / Ներդիր (Բազային)',
+            duration: '75 րոպե',
+            price: '$980',
+            desc: 'Բարձր ամրության կերամիկական վերականգնում՝ բնական գույնով և ճշգրիտ կծվածքով։'
+          },
+          {
+            id: 'composite-bonding',
+            cat: 'restorative',
+            title: 'Կոմպոզիտային Վերականգնում / Պլոմբում (Բազային)',
+            duration: '45 րոպե',
+            price: '$185',
+            desc: 'Ատամի բնական երանգին համապատասխան վերականգնում՝ առողջ հյուսվածքի առավելագույն պահպանմամբ։'
+          },
+          {
+            id: 'implant-consult',
+            cat: 'restorative',
+            title: '3D Ուղղորդվող Իմպլանտացիայի Խորհրդատվություն (Բազային)',
+            duration: '50 րոպե',
+            price: '$220',
+            desc: 'Ոսկրային ծավալի գնահատում, վիրաբուժական շաբլոնի պլանավորում և արժեքի հաշվարկ։'
+          },
+          {
+            id: 'aligner-plan',
+            cat: 'aesthetic',
+            title: 'Թափանցիկ Էլայներներ և Թվային Սիմուլյացիա',
+            duration: '45 րոպե',
+            price: '$160',
+            desc: 'Ատամնաշարի հարթեցման թվային նախադիտում և օրթոդոնտիկ պլանի ներկայացում։'
+          }
+        ]
+      },
+
+      ru: {
+        pageTitle: 'Д-р Елена Вэнс, DDS, MS — Стоматологическая Студия Вэнс',
+        demoBadge: 'Демо-Кейс',
+        demoBanner: 'Учебный прототип сайта стоматолога-ортопеда Д-ра Елены Вэнс (DDS, MS) в Стоматологической Студии Вэнс. Расписание, базовые цены и подтверждения приведены для примера.',
+        dismiss: 'Скрыть',
+        brandName: 'Студия Вэнс',
+        brandSub: 'Д-р Елена Вэнс, DDS, MS',
+        navSpecialist: 'Специалист',
+        navServices: 'Услуги и Цены',
+        navCalendar: 'Часы и Календарь',
+        navSuite: 'Кабинет',
+        bookVisit: 'Записаться',
+        heroBadge: 'Ортопедия, Имплантация и Цифровой Дизайн Улыбки',
+        heroTitle: 'Реставрационная и эстетическая стоматология с <span class="text-sky-800 italic">клинической точностью.</span>',
+        heroSubtitle: 'Д-р Елена Вэнс (DDS, MS) руководит Стоматологической Студией Вэнс, сочетая 3D-диагностику, бережное сохранение тканей зуба и прозрачные базовые цены до начала лечения.',
+        bookAppointment: 'Записаться на Приём',
+        viewServicesFees: 'Услуги и Базовые Цены',
+        stat1Val: '14+ Лет',
+        stat1Lbl: 'Реставрация и Ортопедия',
+        stat2Val: '3D CBCT и CAD',
+        stat2Lbl: 'Цифровое Сканирование и Импланты',
+        stat3Val: 'EN · ՀԱՅ · РУС',
+        stat3Lbl: 'Консультации на Трёх Языках',
+        spotlightTag: 'Ведущий Врач',
+        spotlightSub: 'Стоматологическая Студия Вэнс',
+        spotlightHoursLabel: 'Часы Приёма',
+        spotlightHoursValue: 'Пн–Пт 08:30–19:00 · Сб 09:00–15:00',
+        scheduleArrow: 'Запись →',
+        bioEyebrow: 'О Специалисте',
+        bioHeading: 'Д-р Елена Вэнс, DDS, MS',
+        bioSubheading: 'Врач-ортопед и стоматолог-реставратор с фокусом на надёжный прикус, естественную эстетику и спокойные приёмы без спешки.',
+        credBadge1: 'DDS · Реставрационная Стоматология',
+        credBadge2: 'MS · Стоматологические Биоматериалы',
+        bioCardTitle: 'Бережное Лечение для Долгосрочного Результата',
+        bioParagraph1: 'Д-р Елена Вэнс создала студию, где каждый приём проходит в спокойной индивидуальной обстановке. Лечение начинается с цифровой диагностики и понятного обсуждения плана и базовых цен.',
+        bioParagraph2: 'Будь то керамическая коронка или вкладка, навигационная имплантация или ультразвуковая гигиена — консультации проходят на русском, английском или армянском языке.',
+        highlightsCardTitle: 'Клинические Принципы',
+        pillars: [
+          '3D внутриротовое сканирование вместо дискомфортных слепочных масс',
+          'Письменный план и базовые цены согласовываются заранее без навязывания',
+          'Деликатная анестезия и тихие кабинеты строго по записи'
+        ],
+        spokenLangsLabel: 'Языки: РУС · EN · ՀԱՅ',
+        bookConsult: 'Консультация',
+        servicesEyebrow: 'Услуги и Базовые Цены',
+        servicesHeading: 'Стоматологические Услуги и Базовые Цены',
+        servicesSubheading: 'Примерные базовые цены и длительность приёмов для демонстрации. Точный план формируется после диагностики.',
+        categories: {
+          all: 'Все Услуги',
+          preventive: 'Диагностика и Гигиена',
+          restorative: 'Коронки, Импланты и Пломбы',
+          aesthetic: 'Эстетика и Элайнеры'
+        },
+        selectServiceBtn: 'Выбрать Услугу',
+        calendarEyebrow: 'Расписание и Календарь',
+        calendarHeading: 'Часы Работы и Календарь Свободных Окон',
+        calendarSubheading: 'Ознакомьтесь с графиком работы клиники или выберите дату и время для перехода к форме записи.',
+        weeklyHoursTitle: 'Часы Работы Клиники',
+        weeklyHours: [
+          { day: 'Понедельник', hours: '08:30 – 19:00' },
+          { day: 'Вторник', hours: '08:30 – 19:00' },
+          { day: 'Среда', hours: '08:30 – 19:00' },
+          { day: 'Четверг', hours: '08:30 – 19:00' },
+          { day: 'Пятница', hours: '08:30 – 18:00' },
+          { day: 'Суббота', hours: '09:00 – 15:00' },
+          { day: 'Воскресенье', hours: 'Выходной (Дежурная связь)' }
+        ],
+        hoursFootNote: '* В будние дни выделяются окна для первичных консультаций и экстренной помощи при дискомфорте.',
+        interactiveCalTitle: 'Выберите Дату и Время',
+        interactiveCalDesc: 'Выберите рабочий день, чтобы увидеть доступные часы приёма.',
+        slotsLabel: 'Доступные Слоты',
+        closedDayLabel: 'По воскресеньям плановый приём закрыт — выберите Пн–Сб.',
+        slotsAvailableSuffix: 'свободных слота',
+        continueToBooking: 'Перейти к Записи →',
+        selectionSummary: (dateStr, slotStr) =>
+          slotStr
+            ? `Выбрано: ${dateStr} в ${slotStr} · Д-р Елена Вэнс`
+            : `Выбрана дата: ${dateStr} (в воскресенье слотов нет)`,
+        suiteEyebrow: 'Интерактивный Обзор Кабинета',
+        suiteHeading: 'Внутри Стоматологической Студии Вэнс',
+        suiteDesc: 'Переключайте режимы 3D-сканирования и реставрационного кресла для просмотра оснащения кабинета.',
+        modeScanBtn: '3D CBCT и Сканер',
+        modeChairBtn: 'Реставрационный Кабинет',
+        suiteFeatures: {
+          scan: [
+            'Оптическое 3D-сканирование и цифровая карта прикуса менее чем за 3 минуты',
+            'Монитор у кресла для совместного разбора снимков и состояния эмали',
+            'Низкодозовая цифровая диагностика для точного планирования'
+          ],
+          chair: [
+            'Эргономичное кресло с шумоизоляцией и мягким освещением',
+            'Ультразвуковая гигиена с подогревом воды и адгезивная реставрация',
+            'Строгая стерилизация инструментов и фильтрация воздуха HEPA H14'
+          ]
+        },
+        canvasScanTitle: 'Кабинет 01 · 3D Сканирование и Диагностика',
+        canvasChairTitle: 'Кабинет 02 · Реставрационное Кресло Ортопеда',
+        canvasTelemetrySub: 'HEPA H14 · 21.5°C · Д-р Елена Вэнс, DDS, MS',
+        pauseBtn: 'Пауза',
+        resumeBtn: 'Пуск',
+        footerTagline: 'Д-р Елена Вэнс, DDS, MS · Демо-Прототип',
+        footerNote: 'Только демонстрационные данные — реальные медицинские данные не сохраняются.',
+        modalEyebrow: 'Стоматологическая Студия Вэнс',
+        modalTitle: 'Записаться на Приём',
+        lblService: 'Услуга и Базовая Цена',
+        lblDate: 'Дата Приёма',
+        lblTime: 'Выбранное Время',
+        lblPatientName: 'Имя и Фамилия *',
+        phPatientName: 'Например, Анна Петросян',
+        lblPatientContact: 'Телефон или Email *',
+        phPatientContact: 'Например, +374 91 000 000 или name@example.com',
+        lblPatientNotes: 'Комментарий (Необязательно)',
+        phPatientNotes: 'Чувствительность зубов, язык приёма (РУС / EN / ՀԱՅ) или вопросы...',
+        cancelBtn: 'Отмена',
+        confirmRequestBtn: 'Подтвердить Заявку',
+        errRequired: 'Пожалуйста, укажите имя, контакты и рабочую дату приёма.',
+        receiptBadge: 'Демо-Бронирование',
+        receiptHeading: 'Заявка на Приём Подтверждена',
+        receiptRefLabel: 'Номер Заявки',
+        recService: 'Услуга',
+        recBaseFee: 'Базовая Цена',
+        recDateTime: 'Дата и Время',
+        recPatient: 'Пациент',
+        recLanguage: 'Язык',
+        bookAnotherBtn: 'Записаться Ещё Раз',
+        doneBtn: 'Готово',
+        services: [
+          {
+            id: 'exam-3d',
+            cat: 'preventive',
+            title: 'Комплексный Осмотр и 3D-Сканирование',
+            duration: '60 мин',
+            price: '$145',
+            desc: 'Оценка прикуса и дёсен, 3D внутриротовое сканирование и пошаговый план лечения.'
+          },
+          {
+            id: 'ultrasonic-hygiene',
+            cat: 'preventive',
+            title: 'Ультразвуковая Гигиена и Удаление Биоплёнки',
+            duration: '45 мин',
+            price: '$120',
+            desc: 'Бережное снятие налёта тёплой водой с ультразвуком, полировка и реминерализация.'
+          },
+          {
+            id: 'ceramic-crown',
+            cat: 'restorative',
+            title: 'Цельнокерамическая Коронка / Вкладка (Базовая)',
+            duration: '75 мин',
+            price: '$980',
+            desc: 'Прочная реставрация из стеклокерамики с индивидуальным подбором оттенка и прикуса.'
+          },
+          {
+            id: 'composite-bonding',
+            cat: 'restorative',
+            title: 'Художественная Композитная Реставрация (Базовая)',
+            duration: '45 мин',
+            price: '$185',
+            desc: 'Послойное восстановление зуба с максимальным сохранением здоровых тканей.'
+          },
+          {
+            id: 'implant-consult',
+            cat: 'restorative',
+            title: 'Консультация по 3D-Имплантации (Базовая)',
+            duration: '50 мин',
+            price: '$220',
+            desc: 'Оценка объёма кости, планирование шаблона и расчёт этапов имплантации.'
+          },
+          {
+            id: 'aligner-plan',
+            cat: 'aesthetic',
+            title: 'Элайнеры и Цифровое Моделирование Улыбки',
+            duration: '45 мин',
+            price: '$160',
+            desc: '3D-визуализация выравнивания зубного ряда и план ортодонтической коррекции.'
+          }
+        ]
+      }
+    };
+
+    const SLOTS_BY_WEEKDAY = {
+      1: ['09:00 AM', '11:00 AM', '02:00 PM', '04:30 PM'], // Mon
+      2: ['09:30 AM', '11:30 AM', '03:00 PM', '05:00 PM'], // Tue
+      3: ['08:30 AM', '10:30 AM', '01:30 PM', '04:00 PM'], // Wed
+      4: ['10:00 AM', '12:00 PM', '02:30 PM', '05:15 PM'], // Thu
+      5: ['09:00 AM', '11:00 AM', '02:00 PM', '04:00 PM'], // Fri
+      6: ['09:30 AM', '11:30 AM', '01:30 PM'],             // Sat
+      0: []                                                // Sun closed
+    };
+
+    // =========================================================================
+    // 2. APPLICATION STATE & DATE HELPERS
+    // =========================================================================
+    let currentLang = 'en';
+    let activeServiceCat = 'all';
+    let selectedDateISO = '';
+    let selectedTimeSlot = '';
+    let suiteMode = 'scan';
+    let canvasRunning = true;
+
+    function formatISO(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getLocaleTag(lang) {
+      return lang === 'hy' ? 'hy-AM' : lang === 'ru' ? 'ru-RU' : 'en-US';
+    }
+
+    function formatDisplayDate(isoStr, lang) {
+      if (!isoStr) return '';
+      const parts = isoStr.split('-').map(Number);
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      return d.toLocaleDateString(getLocaleTag(lang), {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric'
+      });
+    }
+
+    function getSlotsForISO(isoStr) {
+      if (!isoStr) return [];
+      const parts = isoStr.split('-').map(Number);
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      return SLOTS_BY_WEEKDAY[d.getDay()] || [];
+    }
+
+    function initDefaultDateAndSlot() {
+      const base = new Date();
+      base.setDate(base.getDate() + 1);
+      // If tomorrow is Sunday (0), advance to Monday (1)
+      if (base.getDay() === 0) {
+        base.setDate(base.getDate() + 1);
+      }
+      selectedDateISO = formatISO(base);
+      const slots = getSlotsForISO(selectedDateISO);
+      selectedTimeSlot = slots[0] || '';
+    }
+
+    // =========================================================================
+    // 3. RENDER FUNCTIONS (Full Localization Across All Sections & Modal)
+    // =========================================================================
+    function renderLanguageSwitcher() {
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        const active = btn.dataset.lang === currentLang;
+        btn.className = active
+          ? 'lang-btn min-h-[36px] px-2.5 rounded-lg text-xs font-bold bg-sky-800 text-white shadow-xs transition-all cursor-pointer'
+          : 'lang-btn min-h-[36px] px-2.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-white/70 transition-all cursor-pointer';
+        btn.setAttribute('aria-pressed', String(active));
+      });
+    }
+
+    function renderStaticCopy() {
+      const t = I18N[currentLang];
+      document.documentElement.lang = currentLang;
+      document.getElementById('pageTitle').textContent = t.pageTitle;
+
+      // Banner & Nav
+      document.getElementById('demoBadgeText').textContent = t.demoBadge;
+      document.getElementById('demoBannerText').textContent = t.demoBanner;
+      document.getElementById('dismissBannerBtn').textContent = t.dismiss;
+      document.getElementById('brandNameText').textContent = t.brandName;
+      document.getElementById('brandSubText').textContent = t.brandSub;
+
+      document.getElementById('navSpecialistLink').textContent = t.navSpecialist;
+      document.getElementById('navServicesLink').textContent = t.navServices;
+      document.getElementById('navCalendarLink').textContent = t.navCalendar;
+      document.getElementById('navSuiteLink').textContent = t.navSuite;
+      document.getElementById('navBookBtn').textContent = t.bookVisit;
+
+      document.getElementById('drawerSpecialistLink').textContent = t.navSpecialist;
+      document.getElementById('drawerServicesLink').textContent = t.navServices;
+      document.getElementById('drawerCalendarLink').textContent = t.navCalendar;
+      document.getElementById('drawerSuiteLink').textContent = t.navSuite;
+      document.getElementById('drawerBookBtn').textContent = t.bookVisit;
+
+      // Hero
+      document.getElementById('heroBadge').textContent = t.heroBadge;
+      document.getElementById('heroTitle').innerHTML = t.heroTitle;
+      document.getElementById('heroSubtitle').textContent = t.heroSubtitle;
+      document.getElementById('heroPrimaryBookBtn').textContent = t.bookAppointment;
+      document.getElementById('heroSecondaryCta').textContent = t.viewServicesFees;
+      document.getElementById('stat1Val').textContent = t.stat1Val;
+      document.getElementById('stat1Lbl').textContent = t.stat1Lbl;
+      document.getElementById('stat2Val').textContent = t.stat2Val;
+      document.getElementById('stat2Lbl').textContent = t.stat2Lbl;
+      document.getElementById('stat3Val').textContent = t.stat3Val;
+      document.getElementById('stat3Lbl').textContent = t.stat3Lbl;
+
+      document.getElementById('spotlightTag').textContent = t.spotlightTag;
+      document.getElementById('spotlightSub').textContent = t.spotlightSub;
+      document.getElementById('spotlightHoursLabel').textContent = t.spotlightHoursLabel;
+      document.getElementById('spotlightHoursValue').textContent = t.spotlightHoursValue;
+      document.getElementById('spotlightBookBtn').textContent = t.scheduleArrow;
+
+      // Specialist Bio
+      document.getElementById('bioEyebrow').textContent = t.bioEyebrow;
+      document.getElementById('bioHeading').textContent = t.bioHeading;
+      document.getElementById('bioSubheading').textContent = t.bioSubheading;
+      document.getElementById('credBadge1').textContent = t.credBadge1;
+      document.getElementById('credBadge2').textContent = t.credBadge2;
+      document.getElementById('bioCardTitle').textContent = t.bioCardTitle;
+      document.getElementById('bioParagraph1').textContent = t.bioParagraph1;
+      document.getElementById('bioParagraph2').textContent = t.bioParagraph2;
+      document.getElementById('highlightsCardTitle').textContent = t.highlightsCardTitle;
+      document.getElementById('spokenLangsLabel').textContent = t.spokenLangsLabel;
+      document.getElementById('bioBookBtn').textContent = t.bookConsult;
+
+      document.getElementById('clinicalPillarsList').innerHTML = t.pillars
+        .map(
+          (item) => `
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-sky-100 text-sky-900 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+            <span>${item}</span>
+          </li>
+        `
+        )
+        .join('');
+
+      // Services Section Headings
+      document.getElementById('servicesEyebrow').textContent = t.servicesEyebrow;
+      document.getElementById('servicesHeading').textContent = t.servicesHeading;
+      document.getElementById('servicesSubheading').textContent = t.servicesSubheading;
+
+      // Calendar & Weekly Hours Headings
+      document.getElementById('calendarEyebrow').textContent = t.calendarEyebrow;
+      document.getElementById('calendarHeading').textContent = t.calendarHeading;
+      document.getElementById('calendarSubheading').textContent = t.calendarSubheading;
+      document.getElementById('weeklyHoursTitle').textContent = t.weeklyHoursTitle;
+      document.getElementById('hoursFootNote').textContent = t.hoursFootNote;
+      document.getElementById('interactiveCalTitle').textContent = t.interactiveCalTitle;
+      document.getElementById('interactiveCalDesc').textContent = t.interactiveCalDesc;
+      document.getElementById('slotsLabel').textContent = t.slotsLabel;
+      document.getElementById('reserveSelectedSlotBtn').textContent = t.continueToBooking;
+
+      document.getElementById('weeklyHoursTable').innerHTML = t.weeklyHours
+        .map(
+          (row) => `
+          <div class="py-2.5 flex items-center justify-between gap-3">
+            <span class="font-medium text-slate-700">${row.day}</span>
+            <span class="font-semibold text-slate-900 text-right">${row.hours}</span>
+          </div>
+        `
+        )
+        .join('');
+
+      // Suite Tour Copy
+      document.getElementById('suiteEyebrow').textContent = t.suiteEyebrow;
+      document.getElementById('suiteHeading').textContent = t.suiteHeading;
+      document.getElementById('suiteDesc').textContent = t.suiteDesc;
+      document.getElementById('modeScanBtn').textContent = t.modeScanBtn;
+      document.getElementById('modeChairBtn').textContent = t.modeChairBtn;
+      document.getElementById('toggleCanvasBtn').textContent = canvasRunning ? t.pauseBtn : t.resumeBtn;
+
+      // Footer
+      document.getElementById('footerTagline').textContent = t.footerTagline;
+      document.getElementById('footerNote').textContent = t.footerNote;
+
+      // Modal Labels
+      document.getElementById('modalEyebrow').textContent = t.modalEyebrow;
+      document.getElementById('modalTitle').textContent = t.modalTitle;
+      document.getElementById('lblService').textContent = t.lblService;
+      document.getElementById('lblDate').textContent = t.lblDate;
+      document.getElementById('lblTime').textContent = t.lblTime;
+      document.getElementById('lblPatientName').textContent = t.lblPatientName;
+      document.getElementById('modalPatientName').placeholder = t.phPatientName;
+      document.getElementById('lblPatientContact').textContent = t.lblPatientContact;
+      document.getElementById('modalPatientContact').placeholder = t.phPatientContact;
+      document.getElementById('lblPatientNotes').textContent = t.lblPatientNotes;
+      document.getElementById('modalPatientNotes').placeholder = t.phPatientNotes;
+      document.getElementById('cancelModalBtn').textContent = t.cancelBtn;
+      document.getElementById('confirmBookingBtn').textContent = t.confirmRequestBtn;
+
+      document.getElementById('receiptBadge').textContent = t.receiptBadge;
+      document.getElementById('receiptHeading').textContent = t.receiptHeading;
+      document.getElementById('receiptRefLabel').textContent = t.receiptRefLabel;
+      document.getElementById('bookAnotherBtn').textContent = t.bookAnotherBtn;
+      document.getElementById('doneBtn').textContent = t.doneBtn;
+    }
+
+    function renderServiceCategories() {
+      const t = I18N[currentLang];
+      const cats = ['all', 'preventive', 'restorative', 'aesthetic'];
+      const wrap = document.getElementById('serviceCategoryTabs');
+
+      wrap.innerHTML = cats
+        .map((catKey) => {
+          const isActive = activeServiceCat === catKey;
+          return `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${isActive}"
+              data-cat="${catKey}"
+              class="svc-cat-btn min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer ${
+                isActive
+                  ? 'bg-sky-800 text-white shadow-xs'
+                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200/80'
+              }">
+              ${t.categories[catKey]}
+            </button>
+          `;
+        })
+        .join('');
+
+      wrap.querySelectorAll('.svc-cat-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeServiceCat = btn.dataset.cat;
+          renderServiceCategories();
+          renderServicesGrid();
+        });
+      });
+    }
+
+    function renderServicesGrid() {
+      const t = I18N[currentLang];
+      const grid = document.getElementById('servicesGrid');
+      const items = t.services.filter((s) => activeServiceCat === 'all' || s.cat === activeServiceCat);
+
+      grid.innerHTML = items
+        .map(
+          (s) => `
+          <div class="rounded-2xl border border-slate-200 bg-[#faf9f6] p-5 sm:p-6 flex flex-col justify-between gap-4 hover:border-sky-300 transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-2 flex-wrap mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-sky-50 text-sky-900 border border-sky-200">
+                  ${t.categories[s.cat]}
+                </span>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-semibold text-slate-500">${s.duration}</span>
+                  <span class="text-sm font-bold text-sky-900 bg-white border border-slate-200 px-2.5 py-0.5 rounded-lg">${s.price}</span>
+                </div>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 mb-1.5">${s.title}</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">${s.desc}</p>
+            </div>
+
+            <button
+              type="button"
+              data-select-service="${s.id}"
+              class="min-h-[44px] w-full sm:w-auto self-start rounded-xl bg-white hover:bg-sky-800 text-slate-900 hover:text-white border border-slate-300 hover:border-sky-800 text-xs sm:text-sm font-semibold px-4 py-2.5 transition-colors cursor-pointer">
+              ${t.selectServiceBtn}
+            </button>
+          </div>
+        `
+        )
+        .join('');
+
+      grid.querySelectorAll('[data-select-service]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openBookingModal({ serviceId: btn.dataset.selectService });
+        });
+      });
+    }
+
+    function renderCalendarStripAndSlots() {
+      const t = I18N[currentLang];
+      const strip = document.getElementById('calendarDaysStrip');
+      const locale = getLocaleTag(currentLang);
+      const days = [];
+
+      for (let offset = 1; offset <= 7; offset++) {
+        const d = new Date();
+        d.setDate(d.getDate() + offset);
+        const iso = formatISO(d);
+        const weekdayNum = d.getDay();
+        const isClosed = weekdayNum === 0;
+        const isSelected = iso === selectedDateISO;
+        const dayShort = d.toLocaleDateString(locale, { weekday: 'short' });
+        const dayNum = d.toLocaleDateString(locale, { day: 'numeric', month: 'short' });
+
+        days.push(`
+          <button
+            type="button"
+            data-date-iso="${iso}"
+            class="cal-day-btn min-h-[60px] rounded-xl border p-2.5 text-center transition-all flex flex-col items-center justify-center cursor-pointer ${
+              isSelected
+                ? 'bg-sky-800 text-white border-sky-800 shadow-xs'
+                : isClosed
+                ? 'bg-slate-50 text-slate-400 border-slate-200/70'
+                : 'bg-[#faf9f6] text-slate-800 border-slate-200 hover:border-sky-400'
+            }">
+            <span class="text-[11px] font-bold uppercase tracking-wide">${dayShort}</span>
+            <span class="text-xs font-semibold mt-0.5">${dayNum}</span>
+          </button>
+        `);
+      }
+
+      strip.innerHTML = days.join('');
+      document.getElementById('selectedDateBadge').textContent = formatDisplayDate(selectedDateISO, currentLang);
+
+      strip.querySelectorAll('.cal-day-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedDateISO = btn.dataset.dateIso;
+          const available = getSlotsForISO(selectedDateISO);
+          selectedTimeSlot = available.includes(selectedTimeSlot)
+            ? selectedTimeSlot
+            : available[0] || '';
+          renderCalendarStripAndSlots();
+        });
+      });
+
+      const slotsGrid = document.getElementById('calendarTimeSlotsGrid');
+      const slots = getSlotsForISO(selectedDateISO);
+      const countEl = document.getElementById('slotsCountText');
+
+      if (!slots.length) {
+        countEl.textContent = '';
+        slotsGrid.innerHTML = `
+          <div class="col-span-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-xs sm:text-sm text-slate-600">
+            ${t.closedDayLabel}
+          </div>
+        `;
+      } else {
+        countEl.textContent = `${slots.length} ${t.slotsAvailableSuffix}`;
+        slotsGrid.innerHTML = slots
+          .map((slot) => {
+            const active = slot === selectedTimeSlot;
+            return `
+              <button
+                type="button"
+                data-slot-val="${slot}"
+                class="cal-slot-btn min-h-[44px] rounded-xl border px-3 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                  active
+                    ? 'bg-sky-800 text-white border-sky-800'
+                    : 'bg-white text-slate-700 border-slate-300 hover:border-sky-600'
+                }">
+                ${slot}
+              </button>
+            `;
+          })
+          .join('');
+
+        slotsGrid.querySelectorAll('.cal-slot-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedTimeSlot = btn.dataset.slotVal;
+            renderCalendarStripAndSlots();
+          });
+        });
+      }
+
+      const reserveBtn = document.getElementById('reserveSelectedSlotBtn');
+      reserveBtn.disabled = !selectedTimeSlot;
+      reserveBtn.classList.toggle('opacity-50', !selectedTimeSlot);
+      reserveBtn.classList.toggle('cursor-not-allowed', !selectedTimeSlot);
+
+      document.getElementById('selectionSummaryText').textContent = t.selectionSummary(
+        formatDisplayDate(selectedDateISO, currentLang),
+        selectedTimeSlot
+      );
+    }
+
+    function renderSuiteTourCopy() {
+      const t = I18N[currentLang];
+      const scanBtn = document.getElementById('modeScanBtn');
+      const chairBtn = document.getElementById('modeChairBtn');
+
+      scanBtn.className =
+        suiteMode === 'scan'
+          ? 'min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold bg-sky-600 text-white transition-colors cursor-pointer'
+          : 'min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 text-slate-300 hover:bg-white/20 transition-colors cursor-pointer';
+
+      chairBtn.className =
+        suiteMode === 'chair'
+          ? 'min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold bg-sky-600 text-white transition-colors cursor-pointer'
+          : 'min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 text-slate-300 hover:bg-white/20 transition-colors cursor-pointer';
+
+      const features = suiteMode === 'scan' ? t.suiteFeatures.scan : t.suiteFeatures.chair;
+      document.getElementById('suiteFeatureList').innerHTML = features
+        .map(
+          (f) => `
+          <li class="flex items-start gap-2">
+            <span class="text-sky-400 font-bold">•</span>
+            <span>${f}</span>
+          </li>
+        `
+        )
+        .join('');
+
+      document.getElementById('canvasStatusText').textContent =
+        suiteMode === 'scan' ? t.canvasScanTitle : t.canvasChairTitle;
+    }
+
+    function renderAllLocalized() {
+      renderLanguageSwitcher();
+      renderStaticCopy();
+      renderServiceCategories();
+      renderServicesGrid();
+      renderCalendarStripAndSlots();
+      renderSuiteTourCopy();
+    }
+
+    // =========================================================================
+    // 4. RESPONSIVE HTML5 CANVAS SUITE ANIMATION
+    // =========================================================================
+    const suiteCanvas = document.getElementById('dentalSuiteCanvas');
+    const suiteCtx = suiteCanvas.getContext('2d');
+    let animTick = 0;
+
+    function resizeDentalCanvas() {
+      const rect = suiteCanvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      suiteCanvas.width = Math.max(280, Math.floor(rect.width * dpr));
+      suiteCanvas.height = Math.max(200, Math.floor(rect.height * dpr));
+      suiteCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawDentalSuiteCanvas() {
+      const w = suiteCanvas.clientWidth;
+      const h = suiteCanvas.clientHeight;
+      const t = I18N[currentLang];
+      if (!w || !h) return;
+
+      suiteCtx.clearRect(0, 0, w, h);
+
+      const grad = suiteCtx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, '#070c16');
+      grad.addColorStop(1, '#101b2e');
+      suiteCtx.fillStyle = grad;
+      suiteCtx.fillRect(0, 0, w, h);
+
+      // Subtle architectural grid
+      suiteCtx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
+      suiteCtx.lineWidth = 1;
+      for (let x = 0; x < w; x += 28) {
+        suiteCtx.beginPath();
+        suiteCtx.moveTo(x, 0);
+        suiteCtx.lineTo(x, h);
+        suiteCtx.stroke();
+      }
+      for (let y = 0; y < h; y += 28) {
+        suiteCtx.beginPath();
+        suiteCtx.moveTo(0, y);
+        suiteCtx.lineTo(w, y);
+        suiteCtx.stroke();
+      }
+
+      const cardW = Math.min(390, w - 36);
+      const cardH = Math.min(156, h - 36);
+      const cx = (w - cardW) / 2;
+      const cy = (h - cardH) / 2;
+
+      suiteCtx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+      suiteCtx.strokeStyle = suiteMode === 'scan' ? 'rgba(56, 189, 248, 0.55)' : 'rgba(52, 211, 153, 0.55)';
+      suiteCtx.lineWidth = 1.5;
+      suiteCtx.beginPath();
+      suiteCtx.roundRect(cx, cy, cardW, cardH, 16);
+      suiteCtx.fill();
+      suiteCtx.stroke();
+
+      // Animated Scan Wave / Chair Comfort Wave
+      const waveColor = suiteMode === 'scan' ? '#38bdf8' : '#34d399';
+      suiteCtx.strokeStyle = waveColor;
+      suiteCtx.lineWidth = 2.4;
+      suiteCtx.beginPath();
+      const waveBaseY = cy + cardH * 0.55;
+      for (let i = 0; i <= cardW - 40; i += 5) {
+        const px = cx + 20 + i;
+        const amp = suiteMode === 'scan' ? 11 : 7;
+        const freq = suiteMode === 'scan' ? 0.065 : 0.04;
+        const py = waveBaseY + Math.sin(i * freq + animTick * 1.8) * amp;
+        if (i === 0) suiteCtx.moveTo(px, py);
+        else suiteCtx.lineTo(px, py);
+      }
+      suiteCtx.stroke();
+
+      suiteCtx.fillStyle = '#f8fafc';
+      suiteCtx.font = '600 13px "Plus Jakarta Sans", "Noto Sans Armenian", sans-serif';
+      suiteCtx.fillText(suiteMode === 'scan' ? t.canvasScanTitle : t.canvasChairTitle, cx + 20, cy + 32);
+
+      suiteCtx.fillStyle = '#94a3b8';
+      suiteCtx.font = '500 11px "Plus Jakarta Sans", "Noto Sans Armenian", sans-serif';
+      suiteCtx.fillText(t.canvasTelemetrySub, cx + 20, cy + cardH - 18);
+
+      if (canvasRunning) {
+        animTick += 0.025;
+      }
+      requestAnimationFrame(drawDentalSuiteCanvas);
+    }
+
+    // =========================================================================
+    // 5. BOOKING MODAL & CONFIRMATION RECEIPT
+    // =========================================================================
+    const bookingModal = document.getElementById('bookingModal');
+    const modalServiceSelect = document.getElementById('modalServiceSelect');
+    const modalDateInput = document.getElementById('modalDateInput');
+    const bookingForm = document.getElementById('bookingForm');
+    const bookingReceipt = document.getElementById('bookingReceipt');
+    const formErrorBox = document.getElementById('formErrorBox');
+
+    function populateModalServiceOptions(preselectId = null) {
+      const t = I18N[currentLang];
+      modalServiceSelect.innerHTML = t.services
+        .map((s) => `<option value="${s.id}">${s.title} (${s.duration}) — ${s.price}</option>`)
+        .join('');
+      if (preselectId && t.services.some((s) => s.id === preselectId)) {
+        modalServiceSelect.value = preselectId;
+      }
+    }
+
+    function renderModalSlotPills() {
+      const slots = getSlotsForISO(modalDateInput.value);
+      const wrap = document.getElementById('modalSlotPills');
+      const listToShow = slots.length ? slots : ['09:30 AM', '11:30 AM'];
+      if (!listToShow.includes(selectedTimeSlot)) {
+        selectedTimeSlot = listToShow[0];
+      }
+
+      wrap.innerHTML = listToShow
+        .map((sl) => {
+          const active = sl === selectedTimeSlot;
+          return `
+            <button
+              type="button"
+              data-modal-slot="${sl}"
+              class="modal-slot-btn min-h-[40px] px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition-all cursor-pointer ${
+                active
+                  ? 'bg-sky-800 text-white border-sky-800'
+                  : 'bg-white text-slate-700 border-slate-300 hover:border-sky-600'
+              }">
+              ${sl}
+            </button>
+          `;
+        })
+        .join('');
+
+      wrap.querySelectorAll('.modal-slot-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedTimeSlot = btn.dataset.modalSlot;
+          renderModalSlotPills();
+        });
+      });
+    }
+
+    function openBookingModal(opts = {}) {
+      const minDate = new Date();
+      minDate.setDate(minDate.getDate() + 1);
+      modalDateInput.min = formatISO(minDate);
+      modalDateInput.value = selectedDateISO || formatISO(minDate);
+
+      populateModalServiceOptions(opts.serviceId || null);
+      renderModalSlotPills();
+
+      formErrorBox.classList.add('hidden');
+      bookingForm.classList.remove('hidden');
+      bookingReceipt.classList.add('hidden');
+
+      bookingModal.classList.remove('hidden');
+      bookingModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBookingModal() {
+      bookingModal.classList.add('hidden');
+      bookingModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Mobile Drawer Controls
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    function setMobileDrawer(open) {
+      mobileDrawer.classList.toggle('hidden', !open);
+      menuIconOpen.classList.toggle('hidden', open);
+      menuIconClose.classList.toggle('hidden', !open);
+      mobileMenuBtn.setAttribute('aria-expanded', String(open));
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isOpen = !mobileDrawer.classList.contains('hidden');
+      setMobileDrawer(!isOpen);
+    });
+
+    document.querySelectorAll('.drawer-nav-link').forEach((link) => {
+      link.addEventListener('click', () => setMobileDrawer(false));
+    });
+
+    // Language Switcher Events
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentLang = btn.dataset.lang;
+        renderAllLocalized();
+      });
+    });
+
+    // Other Interactive Controls
+    document.getElementById('dismissBannerBtn').addEventListener('click', () => {
+      document.getElementById('demoBanner').classList.add('hidden');
+    });
+
+    ['navBookBtn', 'drawerBookBtn', 'heroPrimaryBookBtn', 'spotlightBookBtn', 'bioBookBtn'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', () => {
+        setMobileDrawer(false);
+        openBookingModal();
+      });
+    });
+
+    document.getElementById('reserveSelectedSlotBtn').addEventListener('click', () => {
+      if (!selectedTimeSlot) return;
+      openBookingModal();
+    });
+
+    document.getElementById('modeScanBtn').addEventListener('click', () => {
+      suiteMode = 'scan';
+      renderSuiteTourCopy();
+    });
+
+    document.getElementById('modeChairBtn').addEventListener('click', () => {
+      suiteMode = 'chair';
+      renderSuiteTourCopy();
+    });
+
+    document.getElementById('toggleCanvasBtn').addEventListener('click', () => {
+      canvasRunning = !canvasRunning;
+      document.getElementById('toggleCanvasBtn').textContent = canvasRunning
+        ? I18N[currentLang].pauseBtn
+        : I18N[currentLang].resumeBtn;
+    });
+
+    modalDateInput.addEventListener('change', () => {
+      if (modalDateInput.value) {
+        selectedDateISO = modalDateInput.value;
+        renderModalSlotPills();
+        renderCalendarStripAndSlots();
+      }
+    });
+
+    ['closeModalBtn', 'cancelModalBtn', 'doneReceiptBtn'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', closeBookingModal);
+    });
+
+    bookingModal.addEventListener('click', (e) => {
+      if (e.target === bookingModal) closeBookingModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        setMobileDrawer(false);
+        if (!bookingModal.classList.contains('hidden')) {
+          closeBookingModal();
+        }
+      }
+    });
+
+    document.getElementById('newBookingBtn').addEventListener('click', () => {
+      bookingForm.reset();
+      initDefaultDateAndSlot();
+      populateModalServiceOptions();
+      renderModalSlotPills();
+      renderCalendarStripAndSlots();
+      bookingReceipt.classList.add('hidden');
+      bookingForm.classList.remove('hidden');
+    });
+
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const t = I18N[currentLang];
+      const nameVal = document.getElementById('modalPatientName').value.trim();
+      const contactVal = document.getElementById('modalPatientContact').value.trim();
+      const dateVal = modalDateInput.value;
+
+      if (!nameVal || !contactVal || !dateVal) {
+        formErrorBox.textContent = t.errRequired;
+        formErrorBox.classList.remove('hidden');
+        return;
+      }
+
+      formErrorBox.classList.add('hidden');
+      const svc = t.services.find((item) => item.id === modalServiceSelect.value) || t.services[0];
+      const refId = 'VD-' + Math.floor(100000 + Math.random() * 900000);
+      const langLabel = currentLang === 'hy' ? 'Հայերեն' : currentLang === 'ru' ? 'Русский' : 'English';
+
+      document.getElementById('receiptRefCode').textContent = refId;
+      document.getElementById('receiptDetailsBox').innerHTML = `
+        <div class="flex justify-between gap-2"><span class="text-slate-500">${t.recService}:</span><strong class="text-slate-900 text-right">${svc.title}</strong></div>
+        <div class="flex justify-between gap-2"><span class="text-slate-500">${t.recBaseFee}:</span><strong class="text-sky-900">${svc.price} (${svc.duration})</strong></div>
+        <div class="flex justify-between gap-2"><span class="text-slate-500">${t.recDateTime}:</span><strong class="text-slate-900 text-right">${formatDisplayDate(dateVal, currentLang)} · ${selectedTimeSlot}</strong></div>
+        <div class="flex justify-between gap-2"><span class="text-slate-500">${t.recPatient}:</span><strong class="text-slate-900 text-right">${nameVal} (${contactVal})</strong></div>
+        <div class="flex justify-between gap-2"><span class="text-slate-500">${t.recLanguage}:</span><strong class="text-slate-900">${langLabel}</strong></div>
+      `;
+
+      bookingForm.classList.add('hidden');
+      bookingReceipt.classList.remove('hidden');
+    });
+
+    // Boot Application
+    window.addEventListener('resize', resizeDentalCanvas);
+    window.addEventListener('load', () => {
+      initDefaultDateAndSlot();
+      renderAllLocalized();
+      resizeDentalCanvas();
+      drawDentalSuiteCanvas();
+    });
+  </script>
+</body>
+</html>
